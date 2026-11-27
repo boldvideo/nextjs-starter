@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { talks, getAvailable } from "@/lib/goatmire";
+import { Logo26 } from "@/components/goatmire/chrome";
 
 export const revalidate = 60;
 
 export default async function Threshold() {
   const [on25, on26] = await Promise.all([getAvailable(2025), getAvailable(2026)]);
   const n25 = talks(2025).filter((t) => on25[t.slug]).length;
-  const total26 = talks(2026).length;
   const n26 = talks(2026).filter((t) => on26[t.slug]).length;
 
   return (
@@ -27,9 +27,8 @@ export default async function Threshold() {
         <span className="bg fire" />
         <span className="inner">
           <span className="date">September 28th to October 3rd, 2026</span>
-          <img src="/goatmire/logo26.svg" alt="Goatmire" className="logo" />
-          <img src="/goatmire/runes26.svg" alt="ᛁᛚᛁᚴᛋᛁᛦ" className="runes" />
-          <span className="sub">NervesConf EU &amp; Goatmire Elixir<br />{n26 === 0 || n26 === total26 ? `${total26} talks` : `${n26} of ${total26} talks`}</span>
+          <Logo26 className="logo" />
+          {n26 > 0 && <span className="sub">{n26} {n26 === 1 ? "talk" : "talks"}</span>}
         </span>
       </Link>
       <p className="top">Varbergs Teater, Varberg, Sweden</p>

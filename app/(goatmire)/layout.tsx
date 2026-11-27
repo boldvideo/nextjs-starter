@@ -63,7 +63,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const host = h.get("x-forwarded-host") || h.get("host");
   const proto = h.get("x-forwarded-proto") || (host?.startsWith("localhost") ? "http" : "https");
   const base = host ? `${proto}://${host}` : process.env.NEXT_PUBLIC_BASE_URL;
-  const description = "Every talk from Goatmire Elixir and NervesConf EU, recorded at Varbergs Teater.";
+  const description = "Talks from Goatmire, recorded at Varbergs Teater, Varberg.";
   return {
     metadataBase: base ? new URL(base) : undefined,
     title: { default: "Goatmire videos", template: "%s · Goatmire" },

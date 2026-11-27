@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { findBySlug, getAvailable, thumb2026, speakerLine, formatDuration, talkHref } from "@/lib/goatmire";
+import { findBySlug, getAvailable, speakerLine, formatDuration, talkHref } from "@/lib/goatmire";
 import { loadWatchVideo } from "@/lib/goatmire-video";
 import { Header26, Temperature } from "@/components/goatmire/chrome";
 import { Watch } from "@/components/goatmire/watch";
@@ -19,12 +19,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const found = findBySlug(2026, slug);
   if (!found?.talk) return { title: "2026" };
   const title = `${found.talk.title}, ${speakerLine(found.talk)}`;
-  const description = summary(found.talk.description) ?? `${found.day?.track ?? "Goatmire"} 2026, Varbergs Teater.`;
+  const description = summary(found.talk.description) ?? "Goatmire 2026, Varbergs Teater.";
+  // Lars's own thumbnail is the share image.
+  const available = await getAvailable(2026);
+  const thumb = available[slug]?.thumbnail;
+  const images = thumb ? [{ url: thumb, width: 1280, height: 720, alt: title }] : undefined;
   return {
     title,
     description,
-    openGraph: { title, description, type: "video.other" },
-    twitter: { card: "summary_large_image", title, description },
+    openGraph: { title, description, type: "video.other", images },
+    twitter: { card: "summary_large_image", title, description, images: thumb ? [thumb] : undefined },
   };
 }
 
@@ -47,7 +51,7 @@ export default async function Watch2026({
 
   const meta = (
     <div className="wmeta26">
-      {day && <div className="wmeta">{day.track} ᛫ {day.title} ᛫ Varbergs Teater</div>}
+      {day && <div className="wmeta">{day.title} ᛫ Varbergs Teater</div>}
       <h1>{talk?.title ?? video.title}</h1>
       {talk && (
         <div className="byl">
@@ -93,7 +97,7 @@ export default async function Watch2026({
           meta={meta}
           aside={aside}
           pendingText="No transcript yet."
-          poster={thumb2026(slug, mine.thumbnail)}
+          poster={mine.thumbnail ?? undefined}
         />
       </div>
     </div>

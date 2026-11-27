@@ -30,8 +30,10 @@ export default async function Image() {
           <img src={bg26} width={600} height={630} />
           <div style={{ ...center, gap: 22 }}>
             <div style={{ fontFamily: "Fraunces", fontWeight: 300, fontSize: 32, color: "#a9cfcb" }}>28 September – 3 October 2026</div>
-            <img src={logo26} width={450} height={158} />
-            <img src={runes} width={150} height={53} />
+            <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+              <img src={logo26} width={450} height={158} />
+              <img src={runes} width={225} height={79} />
+            </div>
           </div>
         </div>
         <div style={{ position: "absolute", left: 600, top: 70, width: 1, height: 490, display: "flex", background: "linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,0.28), rgba(255,255,255,0))" }} />

@@ -20,7 +20,7 @@ export default async function Index2025() {
       <div className="curtainwash" aria-hidden />
       <Header25 />
       {days.map((day, di) => {
-        const talks = day.entries.filter((e): e is TalkEntry => e.kind === "talk");
+        const talks = day.entries.filter((e): e is TalkEntry => e.kind === "talk" && Boolean(videos[e.slug]));
         const isLast = di === days.length - 1;
         return (
           <section className="day" key={day.id} id={day.id}>
@@ -42,11 +42,7 @@ export default async function Index2025() {
                     <span className="who">{speakerLine(e)}</span>
                   </>
                 );
-                return v ? (
-                  <Link className="c25" key={e.slug} href={talkHref(2025, e)}>{inner}</Link>
-                ) : (
-                  <div className="c25 off" key={e.slug}>{inner}</div>
-                );
+                return <Link className="c25" key={e.slug} href={talkHref(2025, e)}>{inner}</Link>;
               })}
               {isLast && summary && (
                 <Link className="c25" href="/2025/in-summary">

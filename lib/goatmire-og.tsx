@@ -20,15 +20,6 @@ export async function dataUri(name: string): Promise<string> {
   return `data:${type};base64,${buf.toString("base64")}`;
 }
 
-/** A speaker portrait, or null when we have none. */
-export async function speakerPhoto(slug: string): Promise<string | null> {
-  try {
-    return await dataUri(`speakers/${slug}.jpg`);
-  } catch {
-    return null;
-  }
-}
-
 type FontSpec = { name: string; data: Buffer; weight: 200 | 300 | 400 | 500 | 700 | 800; style: "normal" | "italic" };
 
 export async function fonts(): Promise<FontSpec[]> {
@@ -50,13 +41,4 @@ export async function fonts(): Promise<FontSpec[]> {
     { name: "Economica", data: eco, weight: 700, style: "normal" },
     { name: "RockSalt", data: salt, weight: 400, style: "normal" },
   ];
-}
-
-export function slugify(name: string): string {
-  return name
-    .normalize("NFKD")
-    .replace(/[̀-ͯ]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
 }
