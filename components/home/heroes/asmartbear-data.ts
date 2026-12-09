@@ -14,6 +14,46 @@ export interface Episode {
 
 export const episodes: Episode[] = [
   {
+    number: "E17",
+    founder: "James Rose",
+    company: "Content Snare",
+    cohost: "David Cristello",
+    crux: "The question is how to earn the trust of American accountants from the other side of the planet.",
+    videoId: "e17-w-david-cristello-hes-winning-in-australia-how-can-he-win-in-the-us",
+  },
+  {
+    number: "E16",
+    founder: "Amar Ghose",
+    company: "ZenMaid",
+    cohost: "Mark Abbott",
+    crux: "Amar wants to double ZenMaid, but a generic competitor, Jobber, at double the price, is winning customers anyway.",
+    videoId: "e16-w-mark-abbott-what-successful-saas-founders-know-about-pricing",
+  },
+  {
+    number: "E15",
+    founder: "Greg Kilwein",
+    company: "AttractWell",
+    cohost: "Sam Horn",
+    crux: "Growth has been flat for 2 years and he’s got a real decision to make about where the next 10x comes from.",
+    videoId: "e15-w-sam-horn-should-you-expand-your-saas-or-fix-churn-first",
+  },
+  {
+    number: "E14",
+    founder: "Chris Oliver",
+    company: "Hatchbox",
+    cohost: "Ben Orenstein",
+    crux: "Despite his visibility, he hasn’t been able to get the hosting company growing the way he wants.",
+    videoId: "e14-w-ben-orenstein-what-saas-founders-need-to-rethink-in-the-ai-era",
+  },
+  {
+    number: "E13",
+    founder: "Michael Koper",
+    company: "Nusii",
+    cohost: "Ruben Gamez",
+    crux: "It’s been flat for a few years now at around $10K per month, and he’s tried nearly every marketing lever there is.",
+    videoId: "e13-w-ruben-gamez-restarting-saas-growth-after-hitting-a-plateau",
+  },
+  {
     number: "E12",
     founder: "Jack Friks",
     company: "Post Bridge",

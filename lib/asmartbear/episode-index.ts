@@ -187,10 +187,85 @@ export const EPISODE_INDEX: Record<string, EpisodeRef> = {
       "https://cdn.sanity.io/images/je17v8aj/production/91b0a6753f7e7ffd8fdaa013c361ba85ab3a3d8f-400x400.jpg",
       "https://cdn.sanity.io/images/je17v8aj/production/cc046c413370e2f11159fc970848e91a81856482-400x400.jpg"
     ]
+  },
+  "E13": {
+    "slug": "e13-w-ruben-gamez-restarting-saas-growth-after-hitting-a-plateau",
+    "youtubeId": "_DsbzeBl6dM",
+    "company": "Nusii",
+    "founders": [
+      "Michael Koper"
+    ],
+    "cohosts": [
+      "Ruben Gamez"
+    ],
+    "faces": [
+      "https://cdn.sanity.io/images/je17v8aj/production/7eb3c8da82e22e40c82527083411e636c7ddf7b4-400x400.jpg",
+      "https://cdn.sanity.io/images/je17v8aj/production/2946b9ff45041457ef01774e667b3e1a7d390232-400x400.jpg"
+    ]
+  },
+  "E14": {
+    "slug": "e14-w-ben-orenstein-what-saas-founders-need-to-rethink-in-the-ai-era",
+    "youtubeId": "uJ5eU4ir50o",
+    "company": "Hatchbox",
+    "founders": [
+      "Chris Oliver"
+    ],
+    "cohosts": [
+      "Ben Orenstein"
+    ],
+    "faces": [
+      "https://cdn.sanity.io/images/je17v8aj/production/07c54a98acb75d95c091639c65ccad8d90393cd6-400x400.jpg",
+      "https://cdn.sanity.io/images/je17v8aj/production/a25c82192e76068da4511d3579587d43d86ba67b-400x400.jpg"
+    ]
+  },
+  "E15": {
+    "slug": "e15-w-sam-horn-should-you-expand-your-saas-or-fix-churn-first",
+    "youtubeId": "b-dVuCynTF0",
+    "company": "AttractWell",
+    "founders": [
+      "Greg Kilwein"
+    ],
+    "cohosts": [
+      "Sam Horn"
+    ],
+    "faces": [
+      "https://cdn.sanity.io/images/je17v8aj/production/b709b530e4415942d77da6118d6b34adf232d0e4-400x400.jpg",
+      "https://cdn.sanity.io/images/je17v8aj/production/4af92371d3641c542cd99c98e990dacbfe2a51bc-400x400.jpg"
+    ]
+  },
+  "E16": {
+    "slug": "e16-w-mark-abbott-what-successful-saas-founders-know-about-pricing",
+    "youtubeId": "X_T31kFouj8",
+    "company": "ZenMaid",
+    "founders": [
+      "Amar Ghose"
+    ],
+    "cohosts": [
+      "Mark Abbott"
+    ],
+    "faces": [
+      "https://cdn.sanity.io/images/je17v8aj/production/17326438557fdb5e54c964f1dbdb36f41e32fb66-400x400.jpg"
+    ]
+  },
+  "E17": {
+    "slug": "e17-w-david-cristello-hes-winning-in-australia-how-can-he-win-in-the-us",
+    "youtubeId": "Qu6g7C1ezVA",
+    "company": "Content Snare",
+    "founders": [
+      "James Rose"
+    ],
+    "cohosts": [
+      "David Cristello"
+    ],
+    "faces": [
+      "https://cdn.sanity.io/images/je17v8aj/production/780433ab5338dcde14f6a6b32fb1fccc2a3a1f9f-400x400.jpg",
+      "https://cdn.sanity.io/images/je17v8aj/production/4b7a3ef11e39b2c1c98290bf917d13c60d9234e3-400x400.jpg"
+    ]
   }
 };
 
-export const EPISODE_RE = /\bE(0[1-9]|1[0-2])\b/g;
+// Any two-digit number: only episodes in the index become links.
+export const EPISODE_RE = /\bE(\d{2})\b/g;
 
 /** Episode numbers mentioned in a text, in first-mention order. */
 export function mentionedEpisodes(text: string): string[] {

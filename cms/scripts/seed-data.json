@@ -224,6 +224,96 @@
    "companyUrl": "https://tmaker.io",
    "x": "tibo_maker",
    "photo": "/Users/mf/code/BOLD/_RESEARCH/brand-dossier-asmartbear/assets/people/tibo-louis-lucas.jpg"
+  },
+  {
+   "_id": "person-michael-koper",
+   "slug": "michael-koper",
+   "name": "Michael Koper",
+   "company": "Nusii",
+   "companyUrl": "https://nusii.com",
+   "x": "michaelkoper",
+   "photo": "/Users/mf/code/BOLD/_RESEARCH/brand-dossier-asmartbear/assets/people/michael-koper.jpg"
+  },
+  {
+   "_id": "person-ruben-gamez",
+   "slug": "ruben-gamez",
+   "name": "Ruben Gamez",
+   "company": "SignWell, Bidsketch",
+   "companyUrl": "https://www.signwell.com",
+   "x": "earthlingworks",
+   "photo": "/Users/mf/code/BOLD/_RESEARCH/brand-dossier-asmartbear/assets/people/ruben-gamez.jpg"
+  },
+  {
+   "_id": "person-chris-oliver",
+   "slug": "chris-oliver",
+   "name": "Chris Oliver",
+   "company": "Hatchbox, GoRails",
+   "companyUrl": "https://hatchbox.io",
+   "x": "excid3",
+   "photo": "/Users/mf/code/BOLD/_RESEARCH/brand-dossier-asmartbear/assets/people/chris-oliver.jpg"
+  },
+  {
+   "_id": "person-ben-orenstein",
+   "slug": "ben-orenstein",
+   "name": "Ben Orenstein",
+   "company": "Tuple",
+   "companyUrl": "https://tuple.app",
+   "x": "r00k",
+   "photo": "/Users/mf/code/BOLD/_RESEARCH/brand-dossier-asmartbear/assets/people/ben-orenstein.jpg"
+  },
+  {
+   "_id": "person-greg-kilwein",
+   "slug": "greg-kilwein",
+   "name": "Greg Kilwein",
+   "company": "AttractWell",
+   "companyUrl": "https://attractwell.com",
+   "x": "gkilwein",
+   "photo": "/Users/mf/code/BOLD/_RESEARCH/brand-dossier-asmartbear/assets/people/greg-kilwein.jpg"
+  },
+  {
+   "_id": "person-sam-horn",
+   "slug": "sam-horn",
+   "name": "Sam Horn",
+   "company": "Tongue Fu!, POP!",
+   "companyUrl": "https://samhorn.com",
+   "x": "SamHornIntrigue",
+   "photo": "/Users/mf/code/BOLD/_RESEARCH/brand-dossier-asmartbear/assets/people/sam-horn.jpg"
+  },
+  {
+   "_id": "person-amar-ghose",
+   "slug": "amar-ghose",
+   "name": "Amar Ghose",
+   "company": "ZenMaid",
+   "companyUrl": "https://www.zenmaid.com",
+   "x": "itsjustamar",
+   "photo": "/Users/mf/code/BOLD/_RESEARCH/brand-dossier-asmartbear/assets/people/amar-ghose.jpg"
+  },
+  {
+   "_id": "person-mark-abbott",
+   "slug": "mark-abbott",
+   "name": "Mark Abbott",
+   "company": "Ninety",
+   "companyUrl": "https://www.ninety.io",
+   "x": null,
+   "photo": null
+  },
+  {
+   "_id": "person-james-rose",
+   "slug": "james-rose",
+   "name": "James Rose",
+   "company": "Content Snare",
+   "companyUrl": "https://contentsnare.com",
+   "x": "_jimmyrose",
+   "photo": "/Users/mf/code/BOLD/_RESEARCH/brand-dossier-asmartbear/assets/people/james-rose.jpg"
+  },
+  {
+   "_id": "person-david-cristello",
+   "slug": "david-cristello",
+   "name": "David Cristello",
+   "company": "Jetpack Workflow",
+   "companyUrl": "https://jetpackworkflow.com",
+   "x": "DaveCristello",
+   "photo": "/Users/mf/code/BOLD/_RESEARCH/brand-dossier-asmartbear/assets/people/david-cristello.jpg"
   }
  ],
  "episodes": [
@@ -462,6 +552,106 @@
    "logline": {
     "quote": "Almost every dollar he adds gets eaten by a dollar walking out the door.",
     "at": "0:29",
+    "source": "intro"
+   }
+  },
+  {
+   "_id": "episode-e13",
+   "number": 13,
+   "title": "Restarting SaaS Growth After Hitting a Plateau",
+   "boldSlug": "e13-w-ruben-gamez-restarting-saas-growth-after-hitting-a-plateau",
+   "youtubeId": "_DsbzeBl6dM",
+   "publishedAt": "2026-11-08",
+   "company": "Nusii",
+   "hotSeat": [
+    "michael-koper"
+   ],
+   "cohosts": [
+    "ruben-gamez"
+   ],
+   "logline": {
+    "quote": "It's been flat for a few years now at around $10K per month, and he's tried nearly every marketing lever there is.",
+    "at": "0:14",
+    "source": "intro"
+   }
+  },
+  {
+   "_id": "episode-e14",
+   "number": 14,
+   "title": "What SaaS Founders Need to Rethink in the AI Era",
+   "boldSlug": "e14-w-ben-orenstein-what-saas-founders-need-to-rethink-in-the-ai-era",
+   "youtubeId": "uJ5eU4ir50o",
+   "publishedAt": "2026-11-15",
+   "company": "Hatchbox",
+   "hotSeat": [
+    "chris-oliver"
+   ],
+   "cohosts": [
+    "ben-orenstein"
+   ],
+   "logline": {
+    "quote": "Despite his visibility, he hasn't been able to get the hosting company growing the way he wants.",
+    "at": "0:10",
+    "source": "intro"
+   }
+  },
+  {
+   "_id": "episode-e15",
+   "number": 15,
+   "title": "Should You Expand Your SaaS or Fix Churn First?",
+   "boldSlug": "e15-w-sam-horn-should-you-expand-your-saas-or-fix-churn-first",
+   "youtubeId": "b-dVuCynTF0",
+   "publishedAt": "2026-11-22",
+   "company": "AttractWell",
+   "hotSeat": [
+    "greg-kilwein"
+   ],
+   "cohosts": [
+    "sam-horn"
+   ],
+   "logline": {
+    "quote": "Growth has been flat for 2 years and he's got a real decision to make about where the next 10x comes from.",
+    "at": "0:22",
+    "source": "intro"
+   }
+  },
+  {
+   "_id": "episode-e16",
+   "number": 16,
+   "title": "What Successful SaaS Founders Know About Pricing",
+   "boldSlug": "e16-w-mark-abbott-what-successful-saas-founders-know-about-pricing",
+   "youtubeId": "X_T31kFouj8",
+   "publishedAt": "2026-11-29",
+   "company": "ZenMaid",
+   "hotSeat": [
+    "amar-ghose"
+   ],
+   "cohosts": [
+    "mark-abbott"
+   ],
+   "logline": {
+    "quote": "Amar wants to double ZenMaid, but a generic competitor, Jobber, at double the price, is winning customers anyway.",
+    "at": "0:37",
+    "source": "intro"
+   }
+  },
+  {
+   "_id": "episode-e17",
+   "number": 17,
+   "title": "He's winning in Australia. How can he win in the US?",
+   "boldSlug": "e17-w-david-cristello-hes-winning-in-australia-how-can-he-win-in-the-us",
+   "youtubeId": "Qu6g7C1ezVA",
+   "publishedAt": "2026-12-06",
+   "company": "Content Snare",
+   "hotSeat": [
+    "james-rose"
+   ],
+   "cohosts": [
+    "david-cristello"
+   ],
+   "logline": {
+    "quote": "The question is how to earn the trust of American accountants from the other side of the planet.",
+    "at": "0:27",
     "source": "intro"
    }
   }
@@ -720,6 +910,236 @@
     "speaker": "jason-cohen",
     "at": "47:00",
     "slug": "coach-holds-the-mirror"
+   }
+  ]
+ },
+ "e13": {
+  "crux": {
+   "situation": {
+    "text": "Michael runs Nusii, proposal software for agencies and consultants. It has been flat at around $10K a month for a few years, and a Google update knocked his traffic down.",
+    "at": "0:00"
+   },
+   "diagnosis": {
+    "text": "Nusii is another commodity product in a crowded market where every competitor claims simple. Michael never picked who he sells to, and “You can't market to everyone.”",
+    "at": "42:43"
+   },
+   "options": {
+    "text": "Narrow to marketing agencies with about 20 employees sending 10 proposals a month, and go deep on helping them win deals. Then get more leads through partners, cold email and conference talks.",
+    "at": "1:06:22"
+   },
+   "landed": {
+    "text": "Michael said the mission idea gets him really excited about marketing, which hasn't happened in a very long time. He still has to 10x the number of the right people showing up.",
+    "at": "1:08:50"
+   }
+  },
+  "moments": [
+   {
+    "quote": "Most companies don't have a mission really. They have a mission statement. That's not what they hold in the highest regard and highest priority.",
+    "speaker": "jason-cohen",
+    "at": "58:37",
+    "slug": "most-companies-don-t-have-a-mission-really-they-"
+   },
+   {
+    "quote": "No one wakes up in the morning going, \"Gee, I hope there's more MRR.\"",
+    "speaker": "jason-cohen",
+    "at": "1:03:31",
+    "slug": "no-one-wakes-up-in-the-morning-going-gee-i-hope-"
+   },
+   {
+    "quote": "The faster you get to a proposal, the more likely that they are to, you know, evaluate it. It's crazy how many people go with the first thing that seems okay.",
+    "speaker": "ruben-gamez",
+    "at": "12:30",
+    "slug": "the-faster-you-get-to-a-proposal-the-more-likely"
+   },
+   {
+    "quote": "If people use my software and they don't win proposals, it's a loss. Even if they never leave me and they pay me every month, it's a loss.",
+    "speaker": "jason-cohen",
+    "at": "56:17",
+    "slug": "if-people-use-my-software-and-they-don-t-win-pro"
+   }
+  ]
+ },
+ "e14": {
+  "crux": {
+   "situation": {
+    "text": "Chris runs Hatchbox, Rails deployment on servers the customer owns, for about $15 a month. Half his customers have one server, mostly hobbyists, and AI killed the tutorial traffic that brought them in.",
+    "at": "6:11"
+   },
+   "diagnosis": {
+    "text": "Chris is serving the tail: hobbyists who pay almost nothing, quit a lot, and still expect 24/7 support and uptime. Jason calls that “internally inconsistent” and “a bad business model.”",
+    "at": "53:42"
+   },
+   "options": {
+    "text": "Sell to agencies and bigger accounts that are not price sensitive. Position Hatchbox as the precise deploy tool AI uses. Or rebuild the YouTube channel around Rails plus AI and send viewers to Hatchbox.",
+    "at": "35:12"
+   },
+   "landed": {
+    "text": "Chris is at a crossroads on whether Hatchbox deserves another year. Jason's test: raise prices, and if customers all leave, he has his answer. Chris ended on “let's test it.”",
+    "at": "1:09:09"
+   }
+  },
+  "moments": [
+   {
+    "quote": "You have to make a strategy that's in the shape of yourself. It's the only thing where you'll push through the hard times because it's you.",
+    "speaker": "jason-cohen",
+    "at": "17:51",
+    "slug": "you-have-to-make-a-strategy-that-s-in-the-shape-"
+   },
+   {
+    "quote": "I think the algorithm is giving you a message and you should listen to it.",
+    "speaker": "ben-orenstein",
+    "at": "39:07",
+    "slug": "i-think-the-algorithm-is-giving-you-a-message-an"
+   },
+   {
+    "quote": "If you keep fixating on the price, you're going to only talk to people who care about price. Those are not the people you want to pivot into.",
+    "speaker": "jason-cohen",
+    "at": "12:00",
+    "slug": "if-you-keep-fixating-on-the-price-you-re-going-t"
+   },
+   {
+    "quote": "The question is more like, why would agents pick you?",
+    "speaker": "ben-orenstein",
+    "at": "57:33",
+    "slug": "the-question-is-more-like-why-would-agents-pick-"
+   }
+  ]
+ },
+ "e15": {
+  "crux": {
+   "situation": {
+    "text": "Greg runs AttractWell, an all-in-one platform for coaches and course creators. It boomed in essential oils during COVID. Growth has been flat for 2 years and most traffic comes from Google Ads.",
+    "at": "0:22"
+   },
+   "diagnosis": {
+    "text": "AttractWell sells features to buyers who say they're not techie. Sam named the “invisible elephant in the room”: imposter syndrome. The ad with the most clicks is the one about personal support.",
+    "at": "3:05"
+   },
+   "options": {
+    "text": "Lead the homepage with a real customer's transformation, then features and support. Use “cynic success stories” as testimonials. Build one landing page per vertical, like executives turned consultants or health and wellness pros.",
+    "at": "54:19"
+   },
+   "landed": {
+    "text": "Greg agreed the homepage needs rework and left with a lot of notes. No vertical was picked. Jason's close: use the left-right ledger across ads, landing pages and testimonials, then experiment.",
+    "at": "1:02:31"
+   }
+  },
+  "moments": [
+   {
+    "quote": "The transformation to me is not a trick. It's true. It's what people want. I'm here today. I would like to be this tomorrow. I'm buying you to do that.",
+    "speaker": "jason-cohen",
+    "at": "59:38",
+    "slug": "the-transformation-to-me-is-not-a-trick-it-s-tru"
+   },
+   {
+    "quote": "That changes what you think the homepage is. It shouldn't be the landing page that converts everyone because nothing does that. It's too generic.",
+    "speaker": "jason-cohen",
+    "at": "1:01:45",
+    "slug": "that-changes-what-you-think-the-homepage-is-it-s"
+   },
+   {
+    "quote": "Positioning is intentionally placing ourself wherever luck is most likely to happen.",
+    "speaker": "sam-horn",
+    "at": "1:03:51",
+    "slug": "positioning-is-intentionally-placing-ourself-whe"
+   },
+   {
+    "quote": "If I'm a carpenter and I walk into Home Depot, I don't need you to tell me the benefits of a hammer.",
+    "speaker": "jason-cohen",
+    "at": "50:37",
+    "slug": "if-i-m-a-carpenter-and-i-walk-into-home-depot-i-"
+   }
+  ]
+ },
+ "e16": {
+  "crux": {
+   "situation": {
+    "text": "Amar runs ZenMaid, software for maid services, bootstrapped to about $5M with 30 people. It has grown 0.5% to 1.5% a month for 13 years, and he wants $10M faster without losing calm.",
+    "at": "8:41"
+   },
+   "diagnosis": {
+    "text": "Jobber is generic and double the price, yet partners vouch for it and some ideal customers switch. Jason says that is “at odds with what we just said we are.”",
+    "at": "44:15"
+   },
+   "options": {
+    "text": "Put a team on why customers with four or more cleaners leave for Jobber, then test poaching. On price, go all in on more for less or switch to more for more.",
+    "at": "1:07:54"
+   },
+   "landed": {
+    "text": "Amar leans toward keeping the low price as who ZenMaid is. He called the Jobber project the advice he needed, and leaves with three horizons to sort his ideas.",
+    "at": "1:17:34"
+   }
+  },
+  "moments": [
+   {
+    "quote": "If you care, then you have marketing materials. And if you care, you have the best product. And if you care, you don't gouge them even if you could.",
+    "speaker": "jason-cohen",
+    "at": "1:09:33",
+    "slug": "if-you-care-then-you-have-marketing-materials-an"
+   },
+   {
+    "quote": "If you raise prices and no one left, then you're probably not near the price ceiling.",
+    "speaker": "jason-cohen",
+    "at": "1:04:45",
+    "slug": "if-you-raise-prices-and-no-one-left-then-you-re-"
+   },
+   {
+    "quote": "A company with a worse product, worse brand, and twice the price cannot win against you in your own ideal market.",
+    "speaker": "jason-cohen",
+    "at": "0:03",
+    "slug": "a-company-with-a-worse-product-worse-brand-and-t"
+   },
+   {
+    "quote": "The research is actually pretty compelling that about a 15% failure rate's optimal for growth, right? If you're never failing, right, you probably aren't challenging yourself.",
+    "speaker": "mark-abbott",
+    "at": "1:16:06",
+    "slug": "the-research-is-actually-pretty-compelling-that-"
+   }
+  ]
+ },
+ "e17": {
+  "crux": {
+   "situation": {
+    "text": "James co-founded Content Snare, a 9-year-old bootstrapped tool for accountants doing millions a year. New trials have fallen by almost half, and the in-person events that won Australia don't reach America.",
+    "at": "0:00"
+   },
+   "diagnosis": {
+    "text": "The product is useful, but James has nothing interesting to say and, like every bootstrapper, hates spending. Conversion and retention are high, so “it's worth spending money to get people in.”",
+    "at": "24:52"
+   },
+   "options": {
+    "text": "Hire an American who loves conferences, even at $150K a year. Raise the $70 plan to $99, about a fifth of practice management. Build a second product bigger than proposals.",
+    "at": "1:04:00"
+   },
+   "landed": {
+    "text": "Jason turned James's “everything client-facing” product scope into a mission: make accountants good at client service. James will go to at least one US conference and start looking for his American hire.",
+    "at": "1:29:11"
+   }
+  },
+  "moments": [
+   {
+    "quote": "If you are the digital client experience for them, how do they ever rip you out?",
+    "speaker": "jason-cohen",
+    "at": "1:15:18",
+    "slug": "if-you-are-the-digital-client-experience-for-the"
+   },
+   {
+    "quote": "Every bootstrapper, me included, we don't want to spend the money.",
+    "speaker": "jason-cohen",
+    "at": "24:21",
+    "slug": "every-bootstrapper-me-included-we-don-t-want-to-"
+   },
+   {
+    "quote": "If you have to work anyway, you might as well do the thing that's working real well.",
+    "speaker": "jason-cohen",
+    "at": "42:22",
+    "slug": "if-you-have-to-work-anyway-you-might-as-well-do-"
+   },
+   {
+    "quote": "They were so afraid. Are we going to lose our jobs? I'm like there is so much more work you could do if you talked to your clients.",
+    "speaker": "david-cristello",
+    "at": "1:23:59",
+    "slug": "they-were-so-afraid-are-we-going-to-lose-our-job"
    }
   ]
  },

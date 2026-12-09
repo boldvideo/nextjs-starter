@@ -4,7 +4,7 @@ import { EPISODE_INDEX } from "./episode-index";
 
 // "E10" or "E10 (Mindstamp)" -> a link node the `a` renderer turns into an
 // episode chip. Text already inside a link is left alone.
-const RE = /\bE(0[1-9]|1[0-2])\b(\s*\([^)\n]{1,40}\))?/g;
+const RE = /\bE(\d{2})\b(\s*\([^)\n]{1,40}\))?/g;
 
 export function remarkEpisodes() {
   return function transform(tree: Root) {
