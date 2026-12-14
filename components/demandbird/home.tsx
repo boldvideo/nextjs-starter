@@ -42,6 +42,33 @@ function Face({ person, size, className = "" }: { person: Person; size: number; 
   );
 }
 
+function LinkedInIcon({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={className} fill="currentColor">
+      <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z" />
+    </svg>
+  );
+}
+
+/** Small card for someone on the episode; the whole card opens their LinkedIn. */
+function PersonCard({ person }: { person: Person }) {
+  return (
+    <a
+      href={person.linkedin}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="flex min-w-0 items-center gap-3 rounded-2xl border border-border bg-surface p-2 pr-3 transition-colors hover:border-[var(--signal-line)]"
+    >
+      <Face person={person} size={40} />
+      <span className="flex min-w-0 flex-1 flex-col leading-tight">
+        <b className="text-sm font-semibold">{person.name}</b>
+        <span className="text-xs text-muted-foreground">{person.role}</span>
+      </span>
+      <LinkedInIcon className="h-4 w-4 shrink-0 text-[#0A66C2] dark:text-[#70B5F9]" />
+    </a>
+  );
+}
+
 interface Row {
   show: ShowEpisode;
   video: Video;
@@ -69,14 +96,14 @@ export function DemandbirdHome({ videos }: { videos: Video[] }) {
       <main className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col gap-14 px-5 pb-24 pt-12 md:px-8">
         {latest && (
           <section className="flex flex-wrap items-center gap-12">
-            <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-5">
+            <div className="flex min-w-0 flex-[1_1_360px] flex-col gap-5">
               <span className={`${mono} text-[var(--accent-text)]`}>
                 NEWEST EPISODE · {fmtDate(latest.show.date)} · {Math.round((latest.video.duration || 0) / 60)} MIN
               </span>
-              <h1 className="font-heading text-[clamp(40px,5vw,60px)] font-medium leading-[1.04] tracking-[-0.02em]">
+              <h1 className="font-heading text-[clamp(38px,4.4vw,54px)] font-medium leading-[1.04] tracking-[-0.02em]">
                 {latest.video.title.replace(/\s*2026 Edition$/, "")}
               </h1>
-              <p className="max-w-[56ch] text-lg text-muted-foreground">{latest.video.description}</p>
+              <p className="max-w-[56ch] text-[17px] text-muted-foreground">{latest.video.description}</p>
               <div className="flex flex-wrap gap-3">
                 <Link href={latest.href} className="flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-medium text-primary-foreground hover:opacity-90">
                   <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
@@ -87,18 +114,27 @@ export function DemandbirdHome({ videos }: { videos: Video[] }) {
                 </Link>
               </div>
             </div>
-            <div className="flex min-w-0 flex-[1.3_1_520px] gap-3.5">
-              {latestPeople.map((person) => (
-                <a key={person.slug} href={person.linkedin} className="group relative min-w-0 flex-1">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={person.photo} alt={person.name} className="aspect-[3/4] w-full rounded-[20px] object-cover" />
-                  <span className="absolute inset-x-3 bottom-3 rounded-xl bg-surface px-3 py-2 text-[13px] leading-snug shadow-[0_6px_20px_rgba(26,26,24,0.12)]">
-                    <b className="font-semibold">{person.name}</b>
-                    <br />
-                    <span className="text-muted-foreground">{person.role}</span>
-                  </span>
-                </a>
-              ))}
+            <div className="flex min-w-0 flex-[1.6_1_560px] flex-col gap-4">
+              <Link href={latest.href} aria-label={`Watch ${latest.video.title}`} className="group relative block rounded-[28px] p-6"
+                style={{ background: "radial-gradient(120% 100% at 25% 15%, var(--signal-soft), transparent 70%), var(--raised)" }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={latest.show.still ?? latest.video.thumbnail}
+                  alt={`${latestPeople.map((x) => x.name.split(" ")[0]).join(", ")} on DemandBird Live`}
+                  className="w-full transition-transform duration-300 group-hover:scale-[1.01]"
+                />
+                <span className="absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-[0_10px_30px_rgba(26,26,24,0.3)] transition-transform group-hover:scale-105">
+                  <Play className="ml-1 h-8 w-8 fill-current" aria-hidden="true" />
+                </span>
+                <span className={`absolute bottom-6 right-7 rounded-full bg-surface/95 px-3 py-1.5 ${mono} text-foreground shadow-sm`}>
+                  REPLAY · {fmtLen(latest.video.duration)}
+                </span>
+              </Link>
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                {latestPeople.map((person) => (
+                  <PersonCard key={person.slug} person={person} />
+                ))}
+              </div>
             </div>
           </section>
         )}
@@ -134,12 +170,16 @@ export function DemandbirdHome({ videos }: { videos: Video[] }) {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={g.photo} alt={g.name} className="aspect-square w-full rounded-xl object-cover" />
                 <span className="flex flex-col gap-0.5 px-1">
-                  <b className="text-[15px] font-semibold">{g.name}</b>
+                  <b className="text-[15px] font-semibold leading-tight">{g.name}</b>
                   <span className="text-xs text-muted-foreground">{g.role}</span>
                 </span>
                 {g.ask && (
-                  <span className="mx-1 mb-1 rounded-[10px] border border-border bg-background px-2.5 py-2 text-[13px]">
-                    “{g.ask}” <span className="text-[var(--accent-text)]">→</span>
+                  <span className="mt-auto border-t border-border px-1 pb-1 pt-3 text-[13px] leading-snug text-muted-foreground">
+                    {g.ask.split(" ").slice(0, -1).join(" ")}{" "}
+                    <span className="whitespace-nowrap">
+                      {g.ask.split(" ").slice(-1)}
+                      <span className="ml-1 text-[var(--accent-text)]" aria-hidden="true">→</span>
+                    </span>
                   </span>
                 )}
               </Link>

@@ -25,6 +25,8 @@ export interface ShowEpisode {
   takeaways?: { head: string; body: string }[];
   /** The agenda from Alex's invite, used when Bold has no chapters yet. */
   agenda?: string[];
+  /** A still from the show for the home hero, under /public. */
+  still?: string;
   resources?: { label: string; url: string }[];
 }
 
@@ -67,6 +69,7 @@ export const EPISODES: ShowEpisode[] = [
     date: "2026-12-08",
     guests: ["mandy-mcewen", "lindsay-rios"],
     line: "Reach got weird, AI muddied the waters, and nobody seems sure what to post anymore.",
+    still: "/demandbird/episode-2026.webp",
     takeaways: [
       { head: "AI is an assistant", body: "Keep it as an assistant and a back-office employee, not a replacement you hand customer-facing work to." },
       { head: "Show up as yourself", body: "Cadence matters less than reacting authentically. Found it funny? Be funny. Nothing to say? Skip it." },
