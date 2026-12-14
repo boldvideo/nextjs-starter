@@ -178,47 +178,70 @@
   }
 }
 
-/* ── Shift AI ──────────────────────────────────────────────────────────────
-   Their own tokens (shiftai.events Webflow variables). Dark only. These win
-   over the generated theme so the palette is exact, not derived. */
+/* ── DemandBird ────────────────────────────────────────────────────────────
+   Light = demandbird.com (marketing site). Dark = app.demandbird.com's dark
+   theme. Sampled from their pages 2026-12-14. These win over the generated
+   theme so the palette is exact, not derived. */
 html:root,
-html.dark,
 html.light {
-  /* Their community pages: 10px cards, pills for chips. Controls sit between. */
-  --radius: 10px;
-  --background: #0a0a08;
-  --surface: #111110;
-  --raised: #1a1a17;
-  --muted: #1a1a17;
-  /* Hairlines and card edges are quiet; controls (--input) keep the stronger line. */
-  --border: #2a2a26;
-  --input: #3a3a35;
-  --foreground: #f4f2ec;
-  --muted-foreground: #a3a39b;
-  --dim: #6b6b65;
-  --accent: #e8ff47;
-  --primary: #e8ff47;
-  --accent-foreground: #0a0a08;
-  --ring: #e8ff47;
-  --acid: #e8ff47;
-  --acid-dim: #c8e030;
-  --europe: #47c4ff;
-  --signal: #e8ff47;
-  --signal-soft: rgba(232, 255, 71, 0.1);
-  --signal-line: rgba(232, 255, 71, 0.32);
-  --font-heading: var(--font-dm-sans);
+  --radius: 12px;
+  --header-height: 116px;
+  --background: #fafaf8;
+  --surface: #ffffff;
+  --sunken: #fbfbf9;
+  --raised: #f1eee8;
+  --muted: #f1eee8;
+  --border: #e9e5dd;
+  --input: #dcd6cb;
+  --foreground: #1a1a18;
+  --muted-foreground: #5f5b55;
+  --dim: #7a756d;
+  --primary: #e8612d;
+  --primary-foreground: #ffffff;
+  --accent: #e8612d;
+  --accent-foreground: #ffffff;
+  --accent-text: #a3482a;
+  --ring: #e8612d;
+  --signal: #e8612d;
+  --signal-soft: rgba(232, 97, 45, 0.08);
+  --signal-line: rgba(232, 97, 45, 0.3);
+  --font-heading: var(--font-fraunces);
+  --font-body: var(--font-dm-sans);
+  color-scheme: light;
+}
+html.dark {
+  --header-height: 116px;
+  --background: #2a2724;
+  --surface: #363230;
+  --sunken: #24211f;
+  --raised: #3b3735;
+  --muted: #3b3735;
+  --border: #4e4843;
+  --input: #5c5550;
+  --foreground: #f2ece0;
+  --muted-foreground: #b5ada1;
+  --dim: #8f877c;
+  --primary: #f7a062;
+  --primary-foreground: #2a2724;
+  --accent: #f7a062;
+  --accent-foreground: #2a2724;
+  --accent-text: #f7a062;
+  --ring: #f7a062;
+  --signal: #f7a062;
+  --signal-soft: rgba(247, 160, 98, 0.1);
+  --signal-line: rgba(247, 160, 98, 0.32);
+  --font-heading: var(--font-fraunces);
   --font-body: var(--font-dm-sans);
   color-scheme: dark;
 }
 
 @layer base {
   body {
-    font-weight: 300;
+    font-weight: 400;
     -webkit-font-smoothing: antialiased;
   }
   ::selection {
-    background: #e8ff47;
-    color: #0a0a08;
+    background: var(--signal-line);
   }
 }
 

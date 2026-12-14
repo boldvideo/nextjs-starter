@@ -14,6 +14,7 @@ import {
   Bricolage_Grotesque,
   Space_Grotesk,
   DM_Sans,
+  Fraunces,
   JetBrains_Mono,
   Poppins,
   Charis_SIL,
@@ -111,6 +112,13 @@ const spaceGrotesk = Space_Grotesk({
   display: "swap",
 });
 
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-fraunces",
+  display: "swap",
+});
+
 const dmSans = DM_Sans({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
@@ -171,6 +179,7 @@ export const fontInstances = {
   bricolageGrotesque,
   spaceGrotesk,
   dmSans,
+  fraunces,
   jetbrainsMono,
   poppins,
   charisSil,
@@ -196,6 +205,7 @@ const fontNameToVar: Record<string, string> = {
   "Bricolage Grotesque": "var(--font-bricolage-grotesque)",
   "Space Grotesk": "var(--font-space-grotesk)",
   "DM Sans": "var(--font-dm-sans)",
+  "Fraunces": "var(--font-fraunces)",
   "JetBrains Mono": "var(--font-jetbrains-mono)",
   "Poppins": "var(--font-poppins)",
   "Charis SIL": "var(--font-charis-sil)",

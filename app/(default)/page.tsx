@@ -5,7 +5,7 @@ import { getPortalConfig, PortalSettings } from "@/lib/portal-config";
 import { LibraryHomepage } from "@/components/home/library-homepage";
 import { AssistantHomepage } from "@/components/home/assistant-homepage";
 import { EmptyHomepage } from "@/components/home/empty-homepage";
-import { episodeLinks } from "@/lib/shiftai/match";
+import { DemandbirdHome } from "@/components/demandbird/home";
 
 // How often this page should revalidate (in seconds)
 export const revalidate = 60;
@@ -37,8 +37,11 @@ async function getHomeData(): Promise<{
     videos = videosResponse?.data ?? null;
   }
 
-  const heroContent =
-    settings?.account?.slug === "shiftai" ? { links: episodeLinks(videos) } : null;
+  if (settings?.account?.slug === "demandbird") {
+    const all = await client.videos.list(60);
+    videos = all?.data ?? null;
+  }
+  const heroContent = null;
 
   return { settings, videos, heroContent };
 }
@@ -54,6 +57,10 @@ export default async function Home(): Promise<React.JSX.Element> {
   // Check for playlist display overrides
   const playlistShowAllVideos = process.env.PLAYLIST_SHOW_ALL_VIDEOS === 'true';
   const playlistStandaloneLinks = process.env.PLAYLIST_STANDALONE_LINKS === 'true';
+
+  if (settings?.account?.slug === "demandbird") {
+    return <DemandbirdHome videos={videos ?? []} />;
+  }
 
   // Render appropriate homepage based on configuration
   switch (config.homepage.layout) {
