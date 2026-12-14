@@ -27,6 +27,8 @@ export interface ShowEpisode {
   agenda?: string[];
   /** A still from the show for the home hero, under /public. */
   still?: string;
+  /** Stills where everyone is laughing, cycled on hover. Same layout as `still`. */
+  smiles?: string[];
   resources?: { label: string; url: string }[];
 }
 
@@ -70,6 +72,7 @@ export const EPISODES: ShowEpisode[] = [
     guests: ["mandy-mcewen", "lindsay-rios"],
     line: "Reach got weird, AI muddied the waters, and nobody seems sure what to post anymore.",
     still: "/demandbird/episode-2026.webp",
+    smiles: ["2276", "2273", "3256"].map((t) => `/demandbird/episode-2026-smile-${t}.webp`),
     takeaways: [
       { head: "AI is an assistant", body: "Keep it as an assistant and a back-office employee, not a replacement you hand customer-facing work to." },
       { head: "Show up as yourself", body: "Cadence matters less than reacting authentically. Found it funny? Be funny. Nothing to say? Skip it." },

@@ -51,7 +51,7 @@ function SearchResult({ hit, interactionId }: { hit: SearchHit; interactionId?: 
             </h3>
           </Link>
           {hit.description && (
-            <p className="text-base text-muted-foreground mb-4">
+            <p className="text-base text-muted-foreground mb-4 line-clamp-3">
               {hit.description}
             </p>
           )}

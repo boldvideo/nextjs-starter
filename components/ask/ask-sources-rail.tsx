@@ -9,6 +9,7 @@ import type { MuxPlayerVideoLike } from "@/components/players/player-mux";
 import { VideoJsMuxPlayer } from "@/components/players/player-videojs-mux";
 import { getCanonicalVideoPath } from "@/lib/video-path";
 import { sourceUrl, type SourceOpen } from "@/lib/source-engagement";
+import { HOST, PEOPLE, episodeFor } from "@/lib/demandbird/show";
 
 interface FramePreview {
   citation: AskCitation;
@@ -151,12 +152,44 @@ export function AskSourcesRail({
           ? "retrieving…"
           : `${citations.length} ${citations.length === 1 ? "moment" : "moments"} · ${episodeCount} ${episodeCount === 1 ? "video" : "videos"}`}
       </p>
-      <div className="flex flex-col gap-4" onMouseLeave={hidePreview}>
+      <div className="flex flex-col gap-6" onMouseLeave={hidePreview}>
         {groups.map((g) => (
           <div key={g.videoId}>
-            <p className="text-[12.5px] font-medium text-muted-foreground leading-snug mb-1.5 line-clamp-2 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-300">
-              {g.title}
-            </p>
+            {(() => {
+              const first = g.items[0];
+              const canFrame = first.playbackId && first.playbackPolicy !== "signed" && !first.playbackToken;
+              const show = episodeFor(g.title);
+              return (
+                <button
+                  type="button"
+                  onClick={() => onSelect(first)}
+                  className="group/ep mb-2 block w-full cursor-pointer text-left motion-safe:animate-in motion-safe:fade-in motion-safe:duration-300"
+                >
+                  {canFrame && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={`https://image.mux.com/${first.playbackId}/thumbnail.webp?time=${Math.floor(first.startMs / 1000)}&width=520`}
+                      alt=""
+                      className="mb-2.5 aspect-video w-full rounded-lg border border-border object-cover transition-opacity group-hover/ep:opacity-90"
+                    />
+                  )}
+                  <span className="block text-[13px] font-semibold leading-snug text-foreground line-clamp-2">{g.title}</span>
+                  {show && (
+                    <span className="mt-1.5 flex items-center gap-2">
+                      <span className="flex">
+                        {[HOST, ...show.guests.map((x) => PEOPLE[x])].map((p, i) => (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img key={p.slug} src={p.photo} alt="" className={`h-5 w-5 rounded-full object-cover ring-2 ring-background ${i ? "-ml-1.5" : ""}`} />
+                        ))}
+                      </span>
+                      <span className="truncate text-[11.5px] text-muted-foreground">
+                        with {show.guests.map((x) => PEOPLE[x].name.split(" ")[0]).join(" & ")}
+                      </span>
+                    </span>
+                  )}
+                </button>
+              );
+            })()}
             <div className="flex flex-col gap-0.5">
               {g.items.map((c) => {
                 const num = displayNumberById?.get(c.id);
@@ -170,7 +203,7 @@ export function AskSourcesRail({
                     onFocus={(e) => showPreview(c, e.currentTarget)}
                     onBlur={hidePreview}
                     className={cn(
-                      "flex items-center gap-2.5 px-2 py-1.5 -ml-2 rounded-md text-left w-full",
+                      "flex items-start gap-2.5 px-2 py-1.5 -ml-2 rounded-md text-left w-full",
                       "cursor-pointer hover:bg-muted",
                       "transition-[background-color,transform] duration-150 ease-out",
                       "active:scale-[0.98]",
@@ -179,17 +212,17 @@ export function AskSourcesRail({
                   >
                     <span
                       className={cn(
-                        "shrink-0 w-[18px] h-[18px] grid place-items-center rounded",
+                        "mt-px shrink-0 w-[18px] h-[18px] grid place-items-center rounded",
                         "text-[10.5px] font-semibold tabular-nums",
                         "text-signal bg-[var(--signal-soft)] border border-[var(--signal-line)]"
                       )}
                     >
                       {num ?? "·"}
                     </span>
-                    <span className="text-[11px] tabular-nums text-muted-foreground/70">
+                    <span className="shrink-0 pt-px text-[11px] tabular-nums text-muted-foreground/70">
                       {c.timestampStart}
                     </span>
-                    <span className="min-w-0 flex-1 truncate text-[11.5px] text-muted-foreground/50">
+                    <span className="min-w-0 flex-1 text-[12px] leading-snug text-muted-foreground line-clamp-2">
                       {c.text}
                     </span>
                   </button>

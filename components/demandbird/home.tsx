@@ -4,13 +4,15 @@ import { Play } from "lucide-react";
 import { getCanonicalVideoPath } from "@/lib/video-path";
 import { HOST, NEXT_EPISODE, PEOPLE, SHOW, episodeFor, guests, type Person, type ShowEpisode } from "@/lib/demandbird/show";
 import { AskBox } from "./ask-box";
+import { HeroStill } from "./hero-still";
 import { SiteFooter } from "./site-chrome";
 
+// Same as the conversation starters set in Bold for this account.
 const STARTERS = [
-  "Is my reach dropping, or is it me?",
+  "Is my LinkedIn reach dropping, or is it me?",
   "Is it OK to use AI for my posts?",
-  "How do I get comments without engagement pods?",
-  "Does scheduling posts hurt reach?",
+  "Does scheduling posts hurt my reach?",
+  "Which LinkedIn KPI actually matters?",
 ];
 
 const mono = "font-mono text-[12px] tracking-[0.02em]";
@@ -135,16 +137,15 @@ export function DemandbirdHome({ videos }: { videos: Video[] }) {
             <div className="flex min-w-0 flex-[1.6_1_560px] flex-col gap-4">
               <Link href={latest.href} aria-label={`Watch ${latest.video.title}`} className="group relative block rounded-[28px] p-6"
                 style={{ background: "radial-gradient(120% 100% at 25% 15%, var(--signal-soft), transparent 70%), var(--raised)" }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={latest.show.still ?? latest.video.thumbnail}
+                <HeroStill
+                  still={latest.show.still ?? latest.video.thumbnail}
+                  smiles={latest.show.smiles ?? []}
                   alt={`${latestPeople.map((x) => x.name.split(" ")[0]).join(", ")} on DemandBird Live`}
-                  className="w-full transition-transform duration-300 group-hover:scale-[1.01]"
                 />
-                <span className="absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-[0_10px_30px_rgba(26,26,24,0.3)] transition-transform group-hover:scale-105">
+                <span className="pointer-events-none absolute left-1/2 top-1/2 z-10 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-[0_10px_30px_rgba(26,26,24,0.3)] transition-transform group-hover:scale-105">
                   <Play className="ml-1 h-8 w-8 fill-current" aria-hidden="true" />
                 </span>
-                <span className={`absolute bottom-6 right-7 rounded-full bg-surface/95 px-3 py-1.5 ${mono} text-foreground shadow-sm`}>
+                <span className={`pointer-events-none absolute bottom-6 right-7 z-10 rounded-full bg-surface/95 px-3 py-1.5 ${mono} text-foreground shadow-sm`}>
                   REPLAY · {fmtLen(latest.video.duration)}
                 </span>
               </Link>

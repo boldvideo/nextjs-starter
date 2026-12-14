@@ -2,9 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Search } from "lucide-react";
+import { SearchBar } from "@/components/search-bar";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { SHOW } from "@/lib/demandbird/show";
+import { useSettings } from "@/components/providers/settings-provider";
+import { getPortalConfig } from "@/lib/portal-config";
 
 const SITE = "https://demandbird.com";
 const APP = "https://app.demandbird.com";
@@ -27,6 +29,8 @@ export function Wordmark({ className = "h-[26px] w-auto" }: { className?: string
  */
 export function SiteHeader() {
   const path = usePathname() || "/";
+  // demandbird.com is light only; Bold forces that, so a toggle would do nothing.
+  const { showToggle } = getPortalConfig(useSettings()).theme;
   const tab = (href: string, label: string) => {
     const active = href === "/" ? path === "/" || path.startsWith("/v/") : path.startsWith(href);
     return (
@@ -72,14 +76,8 @@ export function SiteHeader() {
             {tab("/", "Episodes")}
             {tab("/ask", "Ask Birdie")}
           </nav>
-          <Link
-            href="/s"
-            className="hidden items-center gap-2 rounded-[10px] border border-border bg-surface px-3 py-1.5 text-[13px] text-muted-foreground hover:text-foreground sm:flex"
-          >
-            <Search className="h-3.5 w-3.5" aria-hidden="true" />
-            <span className="w-40">Search episodes…</span>
-          </Link>
-          <ThemeToggle />
+          <SearchBar placeholder="Search episodes…" className="hidden w-56 sm:flex" />
+          {showToggle && <ThemeToggle />}
         </div>
       </div>
     </header>

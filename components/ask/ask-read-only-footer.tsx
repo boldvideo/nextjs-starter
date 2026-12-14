@@ -1,6 +1,6 @@
 "use client";
 
-import { MessageSquarePlus, Sparkles } from "lucide-react";
+import { MessageSquarePlus } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface AskReadOnlyFooterProps {
@@ -16,32 +16,27 @@ export function AskReadOnlyFooter({
 }: AskReadOnlyFooterProps) {
   return (
     <div className="flex-shrink-0 border-t border-border/50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="w-full max-w-3xl mx-auto px-4 py-4 md:px-6 md:py-6">
-        {/* Read-only notice */}
-        <p className="text-sm text-muted-foreground text-center mb-4">
-          This is a past conversation. Start a new chat to ask questions.
-        </p>
-
-        {/* Start new conversation CTA */}
-        <button
-          onClick={onStartNew}
-          className={cn(
-            "w-full flex items-center justify-center gap-2 px-6 py-3 rounded-xl cursor-pointer",
-            "border-2 border-primary text-primary font-medium",
-            "hover:bg-primary/10 transition-colors"
-          )}
-        >
-          <MessageSquarePlus className="h-5 w-5" />
-          Start new conversation
-        </button>
+      <div className="w-full max-w-3xl mx-auto px-4 py-3 md:px-6 md:py-4">
+        {/* One quiet row: what this page is, and the way forward. */}
+        <div className="flex items-center justify-between gap-4">
+          <p className="text-sm text-muted-foreground">This is a past conversation.</p>
+          <button
+            onClick={onStartNew}
+            className={cn(
+              "flex shrink-0 items-center gap-2 px-4 py-2 rounded-full cursor-pointer",
+              "bg-primary text-primary-foreground text-sm font-medium",
+              "hover:opacity-90 transition-opacity"
+            )}
+          >
+            <MessageSquarePlus className="h-4 w-4" />
+            Ask your own question
+          </button>
+        </div>
 
         {/* Suggested questions */}
         {suggestions.length > 0 && (
-          <div className="mt-6">
-            <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground mb-3">
-              <Sparkles className="h-4 w-4" />
-              <span>Or try one of these questions</span>
-            </div>
+          <div className="mt-3">
+            <span className="sr-only">Suggested questions</span>
             {/* Wrapper for full-bleed scroll + optional edge fades */}
             <div className="relative">
               {/* Scroller: horizontal scroll on mobile, wrap on desktop */}
@@ -50,7 +45,7 @@ export function AskReadOnlyFooter({
                   "flex flex-nowrap gap-2 overflow-x-auto overflow-y-hidden no-scrollbar",
                   "snap-x snap-mandatory scroll-px-4 px-4 -mx-4",
                   "[webkit-overflow-scrolling:touch] overscroll-x-contain touch-pan-x",
-                  "md:overflow-visible md:px-0 md:mx-0 md:flex-wrap md:justify-center md:snap-none"
+                  "md:overflow-visible md:px-0 md:mx-0 md:flex-wrap md:justify-start md:snap-none"
                 )}
                 aria-label="Suggested questions"
               >
@@ -59,7 +54,7 @@ export function AskReadOnlyFooter({
                     key={index}
                     onClick={() => onSuggestionClick(suggestion)}
                     className={cn(
-                      "text-sm px-4 py-2 rounded-full border transition-all duration-200 cursor-pointer",
+                      "text-[13px] px-3.5 py-1.5 rounded-full border transition-all duration-200 cursor-pointer",
                       "border-border/60 hover:border-primary/50 hover:bg-primary/5 hover:shadow-sm",
                       "text-muted-foreground hover:text-foreground",
                       "flex-none whitespace-nowrap snap-start"
