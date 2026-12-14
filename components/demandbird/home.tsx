@@ -50,22 +50,39 @@ function LinkedInIcon({ className = "" }: { className?: string }) {
   );
 }
 
-/** Small card for someone on the episode; the whole card opens their LinkedIn. */
-function PersonCard({ person }: { person: Person }) {
-  return (
+/** Credits, not buttons: overlapping faces, then names that open LinkedIn. */
+function Byline({ people }: { people: Person[] }) {
+  const [host, ...guests] = people;
+  const name = (p: Person) => (
     <a
-      href={person.linkedin}
+      key={p.slug}
+      href={p.linkedin}
       target="_blank"
       rel="noopener noreferrer"
-      className="flex min-w-0 items-center gap-3 rounded-2xl border border-border bg-surface p-2 pr-3 transition-colors hover:border-[var(--signal-line)]"
+      title={`${p.name} · ${p.role} · LinkedIn`}
+      className="group/name inline-flex items-baseline gap-1 font-medium text-foreground decoration-[var(--signal-line)] underline-offset-4 hover:underline"
     >
-      <Face person={person} size={40} />
-      <span className="flex min-w-0 flex-1 flex-col leading-tight">
-        <b className="text-sm font-semibold">{person.name}</b>
-        <span className="text-xs text-muted-foreground">{person.role}</span>
-      </span>
-      <LinkedInIcon className="h-4 w-4 shrink-0 text-[#0A66C2] dark:text-[#70B5F9]" />
+      {p.name}
+      <LinkedInIcon className="h-3 w-3 self-center text-muted-foreground opacity-60 transition-opacity group-hover/name:opacity-100 group-hover/name:text-[#0A66C2] dark:group-hover/name:text-[#70B5F9]" />
     </a>
+  );
+  return (
+    <div className="flex items-center gap-3.5">
+      <span className="flex shrink-0">
+        {people.map((p, i) => (
+          <Face key={p.slug} person={p} size={40} className={`ring-2 ring-background ${i ? "-ml-2.5" : ""}`} />
+        ))}
+      </span>
+      <span className="text-[15px] leading-snug text-muted-foreground">
+        {name(host)} with{" "}
+        {guests.map((g, i) => (
+          <span key={g.slug}>
+            {i > 0 && (i === guests.length - 1 ? " and " : ", ")}
+            {name(g)}
+          </span>
+        ))}
+      </span>
+    </div>
   );
 }
 
@@ -103,6 +120,7 @@ export function DemandbirdHome({ videos }: { videos: Video[] }) {
               <h1 className="font-heading text-[clamp(38px,4.4vw,54px)] font-medium leading-[1.04] tracking-[-0.02em]">
                 {latest.video.title.replace(/\s*2026 Edition$/, "")}
               </h1>
+              <Byline people={latestPeople} />
               <p className="max-w-[56ch] text-[17px] text-muted-foreground">{latest.video.description}</p>
               <div className="flex flex-wrap gap-3">
                 <Link href={latest.href} className="flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-medium text-primary-foreground hover:opacity-90">
@@ -130,11 +148,6 @@ export function DemandbirdHome({ videos }: { videos: Video[] }) {
                   REPLAY · {fmtLen(latest.video.duration)}
                 </span>
               </Link>
-              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-                {latestPeople.map((person) => (
-                  <PersonCard key={person.slug} person={person} />
-                ))}
-              </div>
             </div>
           </section>
         )}
