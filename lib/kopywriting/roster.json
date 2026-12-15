@@ -1,0 +1,1139 @@
+{
+  "people": [
+    {
+      "slug": "neville-medhora",
+      "name": "Neville Medhora",
+      "company": "Kopywriting Kourse",
+      "role": "Host, Kopywriting Kourse",
+      "bio": "Copywriter and founder of Kopywriting Kourse (Copywriting Course), who interviews founders and marketers on his YouTube channel.",
+      "x": "nevmed",
+      "linkedin": "https://www.linkedin.com/in/neville-medhora-654749/",
+      "website": "https://kopywriting.com",
+      "photo": "/kopywriting/people/neville-medhora.jpg"
+    },
+    {
+      "slug": "eric-bandholz",
+      "name": "Eric Bandholz",
+      "company": "Beardbrand",
+      "role": "Founder of Beardbrand",
+      "bio": "Founder of Beardbrand, a men's grooming brand that grew a YouTube channel with millions of views.",
+      "x": "",
+      "linkedin": "",
+      "website": "https://www.beardbrand.com",
+      "photo": ""
+    },
+    {
+      "slug": "cathryn-lavery",
+      "name": "Cathryn Lavery",
+      "company": "BestSelf Co.",
+      "role": "Founder of BestSelf Co.",
+      "bio": "Founder of BestSelf Co., which has sold over $25 million of journals through Shopify and Amazon.",
+      "x": "cathrynlavery",
+      "linkedin": "",
+      "website": "https://bestself.co",
+      "photo": "/kopywriting/people/cathryn-lavery.jpg"
+    },
+    {
+      "slug": "ross-hudgens",
+      "name": "Ross Hudgens",
+      "company": "Siege Media",
+      "role": "Founder and CEO of Siege Media",
+      "bio": "Founder of Siege Media, a content marketing and SEO agency for companies like Zillow, Airbnb and Intuit.",
+      "x": "RossHudgens",
+      "linkedin": "https://www.linkedin.com/in/rosshudgens/",
+      "website": "https://www.siegemedia.com",
+      "photo": "/kopywriting/people/ross-hudgens.jpg"
+    },
+    {
+      "slug": "noah-kagan",
+      "name": "Noah Kagan",
+      "company": "AppSumo",
+      "role": "Founder of AppSumo",
+      "bio": "Founder of AppSumo and the OkDork YouTube channel, and author of the book Million Dollar Weekend.",
+      "x": "noahkagan",
+      "linkedin": "",
+      "website": "https://www.appsumo.com",
+      "photo": "/kopywriting/people/noah-kagan.jpg"
+    },
+    {
+      "slug": "sam-parr",
+      "name": "Sam Parr",
+      "company": "The Hustle",
+      "role": "Founder of The Hustle",
+      "bio": "Founder of The Hustle newsletter and HustleCon, which he sold to HubSpot; earlier ran several small businesses.",
+      "x": "thesamparr",
+      "linkedin": "",
+      "website": "https://www.thehustle.co",
+      "photo": "/kopywriting/people/sam-parr.jpg"
+    },
+    {
+      "slug": "peep-laja",
+      "name": "Peep Laja",
+      "company": "CXL",
+      "role": "Founder of CXL",
+      "bio": "Founder of ConversionXL (CXL), a conversion optimization agency and online learning platform, and of CopyTesting.",
+      "x": "PeepLaja",
+      "linkedin": "",
+      "website": "https://cxl.com",
+      "photo": "/kopywriting/people/peep-laja.jpg"
+    },
+    {
+      "slug": "sujan-patel",
+      "name": "Sujan Patel",
+      "company": "Mailshake",
+      "role": "Founder of Mailshake and Web Profits",
+      "bio": "Owner of several SaaS companies including Mailshake, Right Inbox and Voila Norbert, plus the Web Profits agency.",
+      "x": "sujanpatel",
+      "linkedin": "",
+      "website": "https://www.sujanpatel.com",
+      "photo": "/kopywriting/people/sujan-patel.jpg"
+    },
+    {
+      "slug": "ayman-al-abdullah",
+      "name": "Ayman Al-Abdullah",
+      "company": "AppSumo",
+      "role": "Former CEO of AppSumo",
+      "bio": "Former Microsoft employee who became CEO of AppSumo, later founding Agoge Consulting to advise CEOs.",
+      "x": "brokerchange",
+      "linkedin": "",
+      "website": "https://www.appsumo.com",
+      "photo": "/kopywriting/people/ayman-al-abdullah.jpg"
+    },
+    {
+      "slug": "chandler-bolt",
+      "name": "Chandler Bolt",
+      "company": "Self-Publishing School",
+      "role": "Founder of Self-Publishing School",
+      "bio": "Founder of Self-Publishing School (SelfPublishing.com), which has helped people publish more than 5,000 books.",
+      "x": "chandler_bolt",
+      "linkedin": "",
+      "website": "https://self-publishingschool.com",
+      "photo": "/kopywriting/people/chandler-bolt.jpg"
+    },
+    {
+      "slug": "jason-gourd",
+      "name": "Jason Gourd",
+      "company": "Sorek",
+      "role": "Owner of Sorek barbershop",
+      "bio": "Owner of Sorek, an upscale Austin barbershop that also sells high-end men's suits and clothing.",
+      "x": "JasonGourd",
+      "linkedin": "",
+      "website": "https://sorek.com",
+      "photo": "/kopywriting/people/jason-gourd.jpg"
+    },
+    {
+      "slug": "peter-keller",
+      "name": "Peter Keller",
+      "company": "Fringe Sport",
+      "role": "Founder and CEO of Fringe Sport",
+      "bio": "Founder and CEO of Fringe Sport, one of the largest retailers of home workout equipment.",
+      "x": "petekeller",
+      "linkedin": "",
+      "website": "https://www.fringesport.com",
+      "photo": "/kopywriting/people/peter-keller.jpg"
+    },
+    {
+      "slug": "andrew-warner",
+      "name": "Andrew Warner",
+      "company": "Mixergy",
+      "role": "Founder of Mixergy",
+      "bio": "Founder of Mixergy, an early interview show with founders, after selling a company with his brother.",
+      "x": "AndrewWarner",
+      "linkedin": "",
+      "website": "https://mixergy.com",
+      "photo": "/kopywriting/people/andrew-warner.jpg"
+    },
+    {
+      "slug": "david-perell",
+      "name": "David Perell",
+      "company": "Write of Passage",
+      "role": "Founder of Write of Passage",
+      "bio": "Writer who runs the Write of Passage writing course and the North Star Podcast.",
+      "x": "david_perell",
+      "linkedin": "",
+      "website": "https://perell.com",
+      "photo": "/kopywriting/people/david-perell.jpg"
+    },
+    {
+      "slug": "codie-sanchez",
+      "name": "Codie Sanchez",
+      "company": "Contrarian Thinking",
+      "role": "Founder of Contrarian Thinking",
+      "bio": "Former journalist and Goldman Sachs investor who founded Contrarian Thinking and buys boring small businesses.",
+      "x": "Codie_Sanchez",
+      "linkedin": "",
+      "website": "https://contrarianthinking.co",
+      "photo": "/kopywriting/people/codie-sanchez.jpg"
+    },
+    {
+      "slug": "jay-clouse",
+      "name": "Jay Clouse",
+      "company": "Creator Science",
+      "role": "Founder of Creator Science",
+      "bio": "Creator who runs Creator Science, a podcast and community about building a creator business.",
+      "x": "jayclouse",
+      "linkedin": "",
+      "website": "https://creatorscience.com",
+      "photo": "/kopywriting/people/jay-clouse.jpg"
+    },
+    {
+      "slug": "danny-miranda",
+      "name": "Danny Miranda",
+      "company": "The Danny Miranda Podcast",
+      "role": "Podcast host",
+      "bio": "Podcast host who talks about who should start a podcast and how podcasts make money.",
+      "x": "heydannymiranda",
+      "linkedin": "",
+      "website": "",
+      "photo": "/kopywriting/people/danny-miranda.jpg"
+    },
+    {
+      "slug": "nick-huber",
+      "name": "Nick Huber",
+      "company": "Sweaty Startup",
+      "role": "Founder of Sweaty Startup",
+      "bio": "Self-storage and real estate entrepreneur known online as Sweaty Startup.",
+      "x": "sweatystartup",
+      "linkedin": "",
+      "website": "https://www.nickhuber.com",
+      "photo": "/kopywriting/people/nick-huber.jpg"
+    },
+    {
+      "slug": "nathan-barry",
+      "name": "Nathan Barry",
+      "company": "Kit",
+      "role": "Founder and CEO of Kit (ConvertKit)",
+      "bio": "Founder of ConvertKit, now Kit, an email marketing company for creators, and author of The Ladders of Wealth.",
+      "x": "nathanbarry",
+      "linkedin": "",
+      "website": "",
+      "photo": "/kopywriting/people/nathan-barry.jpg"
+    },
+    {
+      "slug": "mike-feldstein",
+      "name": "Mike Feldstein",
+      "company": "Jaspr",
+      "role": "Founder of Jaspr",
+      "bio": "Entrepreneur from the disaster restoration business who now runs Jaspr, a seller of indoor air purifiers.",
+      "x": "mikefeld",
+      "linkedin": "",
+      "website": "",
+      "photo": ""
+    },
+    {
+      "slug": "jason-cohen",
+      "name": "Jason Cohen",
+      "company": "WP Engine",
+      "role": "Founder of WP Engine and Smart Bear",
+      "bio": "Founder of two unicorn companies, WP Engine and Smart Bear, and writer of the A Smart Bear blog.",
+      "x": "asmartbear",
+      "linkedin": "",
+      "website": "",
+      "photo": "/kopywriting/people/jason-cohen.jpg"
+    },
+    {
+      "slug": "paul-yacoubian",
+      "name": "Paul Yacoubian",
+      "company": "Copy.ai",
+      "role": "Founder and CEO of Copy.ai",
+      "bio": "Founder and CEO of Copy.ai, one of the first writing tools built on GPT-3.",
+      "x": "PaulYacoubian",
+      "linkedin": "",
+      "website": "",
+      "photo": "/kopywriting/people/paul-yacoubian.jpg"
+    },
+    {
+      "slug": "dan-martell",
+      "name": "Dan Martell",
+      "company": "SaaS Academy",
+      "role": "Founder of SaaS Academy",
+      "bio": "Entrepreneur and SaaS coach who built and sold three tech companies and wrote Buy Back Your Time.",
+      "x": "danmartell",
+      "linkedin": "https://www.linkedin.com/in/dmartell/",
+      "website": "https://www.danmartell.com",
+      "photo": "/kopywriting/people/dan-martell.jpg"
+    },
+    {
+      "slug": "chris-dunn",
+      "name": "Chris Dunn",
+      "company": "",
+      "role": "Trader and investor",
+      "bio": "Trader who makes a living from the markets and talks about investing, crypto and building wealth.",
+      "x": "ChrisDunnTV",
+      "linkedin": "",
+      "website": "",
+      "photo": "/kopywriting/people/chris-dunn.jpg"
+    },
+    {
+      "slug": "nick-gray",
+      "name": "Nick Gray",
+      "company": "",
+      "role": "Author of The 2-Hour Cocktail Party",
+      "bio": "Author of The 2-Hour Cocktail Party, known for building friendships and networks by hosting small parties.",
+      "x": "nickgraynews",
+      "linkedin": "",
+      "website": "https://nickgray.net",
+      "photo": "/kopywriting/people/nick-gray.jpg"
+    },
+    {
+      "slug": "daniel-oshea",
+      "name": "Daniel O'Shea",
+      "company": "X",
+      "role": "Director of Engineering at X",
+      "bio": "Director of Engineering at X who talks about AI, writing, generalists and freelancing.",
+      "x": "oshea",
+      "linkedin": "",
+      "website": "https://timetobuild.dev",
+      "photo": "/kopywriting/people/daniel-oshea.jpg"
+    },
+    {
+      "slug": "bilawal-sidhu",
+      "name": "Bilawal Sidhu",
+      "company": "The TED AI Show",
+      "role": "Host of The TED AI Show",
+      "bio": "Former Google product manager, a16z scout and host of The TED AI Show, with 1.4M followers on YouTube and TikTok.",
+      "x": "bilawalsidhu",
+      "linkedin": "",
+      "website": "https://spatialintelligence.ai",
+      "photo": "/kopywriting/people/bilawal-sidhu.jpg"
+    },
+    {
+      "slug": "eli-facenda",
+      "name": "Eli Facenda",
+      "company": "Freedom Travel Systems",
+      "role": "Founder of Freedom Travel Systems",
+      "bio": "Known as Eli The Travel Guy, he runs Freedom Travel Systems, a travel agency for credit card points.",
+      "x": "elitravelguy",
+      "linkedin": "",
+      "website": "https://www.freedomtravelsystems.com",
+      "photo": "/kopywriting/people/eli-facenda.jpg"
+    },
+    {
+      "slug": "ryan-helms",
+      "name": "Ryan Helms",
+      "company": "Legacy Podcasting",
+      "role": "Former CEO of Legacy Podcasting",
+      "bio": "Former CEO of Legacy Podcasting, a podcast and YouTube production agency that was acquired.",
+      "x": "theryanhelms",
+      "linkedin": "https://www.linkedin.com/in/ryan-helms/",
+      "website": "",
+      "photo": "/kopywriting/people/ryan-helms.jpg"
+    },
+    {
+      "slug": "matt-kepnes",
+      "name": "Matt Kepnes",
+      "company": "Nomadic Matt",
+      "role": "Founder of Nomadic Matt travel blog",
+      "bio": "Known as Nomadic Matt, founder of a popular travel blog and author of How to Travel the World on $75 a Day.",
+      "x": "nomadicmatt",
+      "linkedin": "",
+      "website": "https://www.nomadicmatt.com",
+      "photo": "/kopywriting/people/matt-kepnes.jpg"
+    },
+    {
+      "slug": "matt-gray",
+      "name": "Matt Gray",
+      "company": "Founder OS",
+      "role": "Founder of Founder OS",
+      "bio": "Founder of Founder OS who co-founded Bitmaker coding school and built Herb into a large community.",
+      "x": "matt_gray_",
+      "linkedin": "",
+      "website": "https://founderos.com",
+      "photo": "/kopywriting/people/matt-gray.jpg"
+    },
+    {
+      "slug": "kunal-das",
+      "name": "Kunal Das",
+      "company": "",
+      "role": "B2B enterprise sales leader",
+      "bio": "Enterprise salesperson who explains how million-dollar B2B deals are closed through relationships and follow-ups.",
+      "x": "",
+      "linkedin": "",
+      "website": "",
+      "photo": ""
+    },
+    {
+      "slug": "john-arrow",
+      "name": "John Arrow",
+      "company": "Mutual Mobile",
+      "role": "Founder of Mutual Mobile",
+      "bio": "Serial founder of over ten companies who grew the agency Mutual Mobile to more than 400 people.",
+      "x": "johnarrow",
+      "linkedin": "",
+      "website": "",
+      "photo": "/kopywriting/people/john-arrow.jpg"
+    },
+    {
+      "slug": "tim-soulo",
+      "name": "Tim Soulo",
+      "company": "Ahrefs",
+      "role": "CMO of Ahrefs",
+      "bio": "CMO of Ahrefs, an SEO software company making about $150 million a year.",
+      "x": "timsoulo",
+      "linkedin": "https://linkedin.com/in/timsoulo",
+      "website": "",
+      "photo": "/kopywriting/people/tim-soulo.jpg"
+    }
+  ],
+  "episodes": [
+    {
+      "id": "X8dkO4N7lnc",
+      "title": "Super successful YouTube channel, social media & content marketing with Eric Bandholz of Beardbrand",
+      "short": "Beardbrand's YouTube playbook",
+      "date": "2020-10-06",
+      "guests": [
+        "eric-bandholz"
+      ],
+      "topics": [
+        "youtube",
+        "content marketing",
+        "social media",
+        "ecommerce",
+        "copywriting"
+      ],
+      "line": "How Beardbrand built a YouTube audience, writes ecommerce product descriptions and thinks about content marketing.",
+      "seconds": 3093
+    },
+    {
+      "id": "QDniQvMoZA4",
+      "title": "Selling $25m of journals through Shopify and Amazon with Cathryn Lavery of BestSelfCo Interview",
+      "short": "Selling $25M of journals",
+      "date": "2020-10-14",
+      "guests": [
+        "cathryn-lavery"
+      ],
+      "topics": [
+        "ecommerce",
+        "shopify",
+        "amazon",
+        "crowdfunding"
+      ],
+      "line": "Selling journals on Shopify versus Amazon, and using crowdfunding to validate new products before launch.",
+      "seconds": 3293
+    },
+    {
+      "id": "wZs_efgGKE4",
+      "title": "Ranking blog content in the SEO results with Ross Hudgens of Siege Media and Neville Medhora",
+      "short": "Ranking blog posts in Google",
+      "date": "2020-10-20",
+      "guests": [
+        "ross-hudgens"
+      ],
+      "topics": [
+        "seo",
+        "content marketing",
+        "blogging"
+      ],
+      "line": "SEO tactics that work now and how long it takes to make a piece of content marketing.",
+      "seconds": 3427
+    },
+    {
+      "id": "atyrVhUz8eY",
+      "title": "YouTube Marketing, best marketing channels, and life planning with Noah Kagan of OkDork and AppSumo",
+      "short": "Noah's YouTube and life plan",
+      "date": "2020-10-26",
+      "guests": [
+        "noah-kagan"
+      ],
+      "topics": [
+        "youtube",
+        "marketing channels",
+        "personal brand",
+        "life planning"
+      ],
+      "line": "Noah Kagan's YouTube strategy, the best marketing channels, and how he plans his life to stay happy.",
+      "seconds": 3464
+    },
+    {
+      "id": "5zWr9-zaMvc",
+      "title": "Starting a 1.7million reader email list with Sam Parr of TheHustle",
+      "short": "Building a 1.7M-reader newsletter",
+      "date": "2020-11-10",
+      "guests": [
+        "sam-parr"
+      ],
+      "topics": [
+        "email list",
+        "newsletters",
+        "copywriting",
+        "business ideas"
+      ],
+      "line": "How Sam Parr grew The Hustle newsletter, what makes great writing, and how he validates business ideas.",
+      "seconds": 3271
+    },
+    {
+      "id": "vAqDGnHc4Mw",
+      "title": "Talking Conversion Rate Optimization, Copywriting, and Content Marketing for SEO with Peep Laja.",
+      "short": "Conversion optimization with Peep Laja",
+      "date": "2020-11-17",
+      "guests": [
+        "peep-laja"
+      ],
+      "topics": [
+        "conversion optimization",
+        "copywriting",
+        "seo",
+        "content marketing"
+      ],
+      "line": "Conversion rate optimization, copywriting and SEO content, and how CXL wins large companies as clients.",
+      "seconds": 3643
+    },
+    {
+      "id": "ennsDY-7oeA",
+      "title": "Sujan Patel: Starting 8 different companies and getting 4.5m visitors per year",
+      "short": "Running 8 companies at once",
+      "date": "2021-01-19",
+      "guests": [
+        "sujan-patel"
+      ],
+      "topics": [
+        "saas",
+        "seo",
+        "content marketing",
+        "email",
+        "cold email"
+      ],
+      "line": "How Sujan Patel buys and runs SaaS companies and markets them with content, SEO and email.",
+      "seconds": 4480
+    },
+    {
+      "id": "nW6UChjM88I",
+      "title": "Sam Parr on how to grow on Twitter, selling a company, and the best social media platforms to choose",
+      "short": "Sam Parr on selling The Hustle",
+      "date": "2021-06-28",
+      "guests": [
+        "sam-parr"
+      ],
+      "topics": [
+        "twitter",
+        "social media",
+        "newsletters",
+        "podcasting",
+        "selling a company"
+      ],
+      "line": "Sam Parr on selling The Hustle, growing on Twitter, and choosing which social platforms to focus on.",
+      "seconds": 3590
+    },
+    {
+      "id": "FSyXbe7qbHM",
+      "title": "The State of SEO w/ Ross Hudgens of Siege Media (Strategy, Branding, and Tools)",
+      "short": "The state of SEO",
+      "date": "2021-07-13",
+      "guests": [
+        "ross-hudgens"
+      ],
+      "topics": [
+        "seo",
+        "branding",
+        "tools",
+        "content marketing"
+      ],
+      "line": "Ross Hudgens on current SEO strategy, how branding affects rankings, and which SEO tools to use.",
+      "seconds": 3321
+    },
+    {
+      "id": "EknA4_Yjj3w",
+      "title": "How To Get On AppSumo (Featuring Ayman Al-Abdullah, President and CEO of AppSumo)",
+      "short": "How to get on AppSumo",
+      "date": "2021-07-15",
+      "guests": [
+        "ayman-al-abdullah"
+      ],
+      "topics": [
+        "appsumo",
+        "software deals",
+        "email list",
+        "content marketing"
+      ],
+      "line": "How AppSumo picks deals, what sells best, and how it grows and prunes its email list.",
+      "seconds": 2735
+    },
+    {
+      "id": "WyOPY4vZ-Ac",
+      "title": "Self Publishing a Book w/ Chandler Bolt (How To Do It, What Software To Use, and Ways To Promote)",
+      "short": "Self-publishing a book",
+      "date": "2021-07-25",
+      "guests": [
+        "chandler-bolt"
+      ],
+      "topics": [
+        "books",
+        "self-publishing",
+        "book marketing"
+      ],
+      "line": "The steps, software and promotion methods for writing and self-publishing a book.",
+      "seconds": 4559
+    },
+    {
+      "id": "lUxKHFGuv_o",
+      "title": "Starting a barbershop (with a twist) and local business marketing with Jason Gourd of Sorek",
+      "short": "A barbershop that sells suits",
+      "date": "2021-08-15",
+      "guests": [
+        "jason-gourd"
+      ],
+      "topics": [
+        "local business",
+        "retail",
+        "reviews",
+        "social media"
+      ],
+      "line": "Starting a barbershop, adding a clothing line, and getting reviews and social media for a local business.",
+      "seconds": 3927
+    },
+    {
+      "id": "V6tdKkKLLjk",
+      "title": "Peter Keller of Fringe Sport \"Our business was built on content and copy\"",
+      "short": "Built on content and copy",
+      "date": "2021-08-30",
+      "guests": [
+        "peter-keller"
+      ],
+      "topics": [
+        "ecommerce",
+        "email",
+        "content marketing",
+        "seo",
+        "copywriting"
+      ],
+      "line": "How Fringe Sport uses email, content, SEO, affiliates and trained copywriters to sell gym equipment.",
+      "seconds": 4525
+    },
+    {
+      "id": "FjMtchWV5MU",
+      "title": "Andrew Warner of Mixergy on Podcasting, Monetizing Podcasts, and Good Interviewing Tactics",
+      "short": "Podcasting and interviewing with Mixergy",
+      "date": "2021-09-08",
+      "guests": [
+        "andrew-warner"
+      ],
+      "topics": [
+        "podcasting",
+        "interviewing",
+        "monetization"
+      ],
+      "line": "Andrew Warner on running Mixergy, making money from podcasts, and techniques for good interviews.",
+      "seconds": 4153
+    },
+    {
+      "id": "_UzYpdXApY8",
+      "title": "David Perell - Writing, Growing on Twitter, and Running Cohorts (+ Live Twitter Bio Reviews)!",
+      "short": "Writing and growing on Twitter",
+      "date": "2021-11-01",
+      "guests": [
+        "david-perell"
+      ],
+      "topics": [
+        "writing",
+        "twitter",
+        "online courses",
+        "personal brand"
+      ],
+      "line": "David Perell on writing online, growing on Twitter, running cohort courses, plus live Twitter bio reviews.",
+      "seconds": 3883
+    },
+    {
+      "id": "FskTFJsLR2Y",
+      "title": "Running \"Unsexy Businesses\"- Codie Sanchez & Neville Medhora",
+      "short": "Running unsexy businesses",
+      "date": "2021-11-22",
+      "guests": [
+        "codie-sanchez"
+      ],
+      "topics": [
+        "small business",
+        "acquisitions",
+        "newsletters",
+        "cold email"
+      ],
+      "line": "Codie Sanchez on buying boring small businesses, building her newsletter, and raising money with cold emails.",
+      "seconds": 3382
+    },
+    {
+      "id": "QPlUbPyZcT8",
+      "title": "Jay Clouse & Neville Medhora discuss podcasting, communities, memberships, and online courses",
+      "short": "Creators as media companies",
+      "date": "2022-09-16",
+      "guests": [
+        "jay-clouse"
+      ],
+      "topics": [
+        "podcasting",
+        "communities",
+        "memberships",
+        "online courses"
+      ],
+      "line": "Podcasting, communities, memberships and courses, and how to publish content steadily without burning out.",
+      "seconds": 3007
+    },
+    {
+      "id": "rF46jcC42dc",
+      "title": "\"Should everyone start a podcast?\" A Deep Dive with Danny Miranda",
+      "short": "Should everyone start a podcast?",
+      "date": "2023-10-23",
+      "guests": [
+        "danny-miranda"
+      ],
+      "topics": [
+        "podcasting",
+        "monetization",
+        "ai"
+      ],
+      "line": "Who should start a podcast, testing with seven episodes, and which podcast revenue models work.",
+      "seconds": 3877
+    },
+    {
+      "id": "aRnk8rnaO5U",
+      "title": "Nick Huber and the $100m Real Estate Empire, an Interview with Neville Medhora",
+      "short": "Nick Huber's real estate empire",
+      "date": "2023-11-10",
+      "guests": [
+        "nick-huber"
+      ],
+      "topics": [
+        "real estate",
+        "self storage",
+        "twitter",
+        "hiring",
+        "content marketing"
+      ],
+      "line": "Nick Huber on self-storage, content marketing on Twitter, his writing habits, and hiring and delegation.",
+      "seconds": 2502
+    },
+    {
+      "id": "XrzMNV6THTU",
+      "title": "Headed to a billion dollars by sending emails, making Creator Flywheels, Nathan Barry of ConvertKit",
+      "short": "ConvertKit's path to a billion",
+      "date": "2023-11-14",
+      "guests": [
+        "nathan-barry"
+      ],
+      "topics": [
+        "email marketing",
+        "saas",
+        "creators",
+        "newsletters"
+      ],
+      "line": "Nathan Barry on competing in email software, learning how customers use ConvertKit, and creator flywheels.",
+      "seconds": 4891
+    },
+    {
+      "id": "tLOEqUzWszA",
+      "title": "Making Money In The “Disaster Business”- Mike Feldstein & Neville Medhora",
+      "short": "Making money in disasters",
+      "date": "2023-12-17",
+      "guests": [
+        "mike-feldstein"
+      ],
+      "topics": [
+        "business ideas",
+        "local business",
+        "product design",
+        "ai"
+      ],
+      "line": "Mike Feldstein on the disaster restoration business, logistics in chaos, and starting the Jaspr air purifier company.",
+      "seconds": 3677
+    },
+    {
+      "id": "VBmybKVDvoo",
+      "title": "Jason Cohen - Founder of TWO unicorn companies (WPengine + Smart Bear)",
+      "short": "Founder of two unicorns",
+      "date": "2024-01-22",
+      "guests": [
+        "jason-cohen"
+      ],
+      "topics": [
+        "saas",
+        "pricing",
+        "customer interviews",
+        "seo"
+      ],
+      "line": "How Jason Cohen used customer interviews to charge 10x more with WP Engine, and why SEO people drove signups.",
+      "seconds": 5347
+    },
+    {
+      "id": "qEKRuej2DnU",
+      "title": "The Future of AI Writing & Where’s It’s going. - Paul Yacoubian & Neville Medhora",
+      "short": "The future of AI writing",
+      "date": "2024-01-29",
+      "guests": [
+        "paul-yacoubian"
+      ],
+      "topics": [
+        "ai",
+        "copywriting",
+        "startups"
+      ],
+      "line": "How Copy.ai started on GPT-3, the products it tried first, and where AI writing is going.",
+      "seconds": 3816
+    },
+    {
+      "id": "GeIk19HzZSc",
+      "title": "Noah Kagan reverse-engineering business ideas and books",
+      "short": "Reverse-engineering business ideas",
+      "date": "2024-02-08",
+      "guests": [
+        "noah-kagan"
+      ],
+      "topics": [
+        "business ideas",
+        "books",
+        "marketing",
+        "validation"
+      ],
+      "line": "Noah Kagan on testing his book cover, validating ideas before selling, and the methods behind success.",
+      "seconds": 4257
+    },
+    {
+      "id": "lkjGMSp0sxc",
+      "title": "Dan Martell: 100x SaaS investor/mentor",
+      "short": "Dan Martell on SaaS",
+      "date": "2024-02-19",
+      "guests": [
+        "dan-martell"
+      ],
+      "topics": [
+        "saas",
+        "coaching",
+        "angel investing",
+        "content marketing"
+      ],
+      "line": "Dan Martell on finding SaaS ideas, niche B2B software, angel investing, and organic content marketing.",
+      "seconds": 3568
+    },
+    {
+      "id": "WM_CVC4zUMg",
+      "title": "Chris Dunn: Talking about about money",
+      "short": "Talking money with a trader",
+      "date": "2024-04-02",
+      "guests": [
+        "chris-dunn"
+      ],
+      "topics": [
+        "investing",
+        "trading",
+        "crypto",
+        "personal finance"
+      ],
+      "line": "Chris Dunn on day trading versus investing, asset allocation, Bitcoin, and content business models.",
+      "seconds": 4196
+    },
+    {
+      "id": "e7AOwO2KCYg",
+      "title": "A deep dive into Copywriting Course (What is it, Results from members, What you get)",
+      "short": "A tour of Copywriting Course",
+      "date": "2024-05-31",
+      "guests": [],
+      "topics": [
+        "copywriting",
+        "online courses",
+        "community"
+      ],
+      "line": "A walkthrough of Copywriting Course: the roadmap, video lessons, review community, office hours and member results.",
+      "seconds": 3148
+    },
+    {
+      "id": "qASbyQmdqlU",
+      "title": "Riffing on 8 Business Ideas w/ Mike Feldstein (How to start and Pro's & Con's of each)",
+      "short": "Riffing on 8 business ideas",
+      "date": "2024-06-03",
+      "guests": [
+        "mike-feldstein"
+      ],
+      "topics": [
+        "business ideas",
+        "local business",
+        "google ads"
+      ],
+      "line": "Pros and cons of eight local business ideas, from tree services to rentals, and how to start each.",
+      "seconds": 3663
+    },
+    {
+      "id": "UnloksZZugc",
+      "title": "How to scale up a business with Ayman Al-Abdullah (lessons from getting to $100m/yr)",
+      "short": "Scaling to $100M a year",
+      "date": "2024-07-09",
+      "guests": [
+        "ayman-al-abdullah"
+      ],
+      "topics": [
+        "scaling",
+        "leadership",
+        "hiring",
+        "consulting"
+      ],
+      "line": "Lessons from growing AppSumo toward $100 million a year, and Ayman's work coaching CEOs at Agoge.",
+      "seconds": 2812
+    },
+    {
+      "id": "FOOQPBTQTKc",
+      "title": "Making friends, keeping friends, and growing your network (from the master Nick Gray)",
+      "short": "Making and keeping friends",
+      "date": "2024-08-08",
+      "guests": [
+        "nick-gray"
+      ],
+      "topics": [
+        "networking",
+        "friendship",
+        "books",
+        "events"
+      ],
+      "line": "Nick Gray on building a friend network, his book The 2-Hour Cocktail Party, and his past businesses.",
+      "seconds": 5052
+    },
+    {
+      "id": "I5PaydNXiA4",
+      "title": "Director of Engineering at X - Daniel O’shea",
+      "short": "AI, writing and generalists at X",
+      "date": "2024-08-21",
+      "guests": [
+        "daniel-oshea"
+      ],
+      "topics": [
+        "ai",
+        "writing",
+        "content",
+        "freelancing"
+      ],
+      "line": "How AI is changing writing and content, the rise of the generalist, and freelancing.",
+      "seconds": 5254
+    },
+    {
+      "id": "6DtkPNPHBUY",
+      "title": "Giant shifts in SEO industry with Ross Hudgens of Siege Media",
+      "short": "Giant shifts in SEO",
+      "date": "2024-09-09",
+      "guests": [
+        "ross-hudgens"
+      ],
+      "topics": [
+        "seo",
+        "content marketing",
+        "ai",
+        "agencies"
+      ],
+      "line": "Ross Hudgens on how the SEO industry is changing and what Siege Media does for large brands.",
+      "seconds": 3958
+    },
+    {
+      "id": "i6Abikmcfr4",
+      "title": "Bilawal Sidhu - A Focus On AI, VR, AR, The TED AI Show, Google, A16Z Scout, 1.4m on YouTube + TikTok",
+      "short": "AI, AR and the TED AI Show",
+      "date": "2024-12-07",
+      "guests": [
+        "bilawal-sidhu"
+      ],
+      "topics": [
+        "ai",
+        "ar and vr",
+        "youtube",
+        "social media"
+      ],
+      "line": "Who makes money in AI, real AI use cases, AR glasses, and how Bilawal grew and monetizes his audience.",
+      "seconds": 4735
+    },
+    {
+      "id": "P5kZVN8gIjI",
+      "title": "The Business Of Air Purifiers and Single-SKU Businesses with Mike Feldstein",
+      "short": "The single-SKU air purifier business",
+      "date": "2024-12-26",
+      "guests": [
+        "mike-feldstein"
+      ],
+      "topics": [
+        "ecommerce",
+        "seo",
+        "podcasting",
+        "ai"
+      ],
+      "line": "Why one-product companies can convert better, and how Jaspr markets with SEO, podcasts and remarketing.",
+      "seconds": 4217
+    },
+    {
+      "id": "bRSCEZM8nSw",
+      "title": "The Business of Travel Points and Travel Agents with Eli The Travel Guy and Neville Medhora",
+      "short": "The business of travel points",
+      "date": "2025-02-24",
+      "guests": [
+        "eli-facenda"
+      ],
+      "topics": [
+        "travel",
+        "credit card points",
+        "business models"
+      ],
+      "line": "How a modern travel agent earns from points travelers, and how to value and rank credit card points.",
+      "seconds": 4278
+    },
+    {
+      "id": "TztT2vId6-4",
+      "title": "Advice for building and growing a podcast w/ Ryan Helms (Podcast Growth Agency Owner)",
+      "short": "Building and growing a podcast",
+      "date": "2025-04-15",
+      "guests": [
+        "ryan-helms"
+      ],
+      "topics": [
+        "podcasting",
+        "youtube",
+        "agencies"
+      ],
+      "line": "Ryan Helms on starting and growing a podcast, from running a podcast production agency that was acquired.",
+      "seconds": 4266
+    },
+    {
+      "id": "j5SsCtno-yc",
+      "title": "Nomadic Matt on How To Travel the World for $75/day",
+      "short": "Travel the world on $75/day",
+      "date": "2025-04-29",
+      "guests": [
+        "matt-kepnes"
+      ],
+      "topics": [
+        "travel",
+        "books",
+        "blogging"
+      ],
+      "line": "How Nomadic Matt makes his books, the economics of writing one, and travel blogging in 2025.",
+      "seconds": 4085
+    },
+    {
+      "id": "Y-OOOZGwtFc",
+      "title": "Matt Gray Interview: Building personal brands, communities, and media-first startups",
+      "short": "Personal brands and media-first startups",
+      "date": "2025-05-12",
+      "guests": [
+        "matt-gray"
+      ],
+      "topics": [
+        "personal brand",
+        "communities",
+        "startups",
+        "social media"
+      ],
+      "line": "Matt Gray on building a personal brand and community, and starting companies media-first.",
+      "seconds": 4291
+    },
+    {
+      "id": "AMxiiu-tTLA",
+      "title": "Buying back your time with Dan Martell",
+      "short": "Buying back your time",
+      "date": "2025-05-27",
+      "guests": [
+        "dan-martell"
+      ],
+      "topics": [
+        "productivity",
+        "entrepreneurship",
+        "ai",
+        "family"
+      ],
+      "line": "Dan Martell on entrepreneurship, AI, family, and buying back your time as a founder.",
+      "seconds": 3712
+    },
+    {
+      "id": "g2IMUzKF2JQ",
+      "title": "Self Publishing A Book w/ Chandler Bolt and Neville Medhora",
+      "short": "The economics of self-publishing",
+      "date": "2025-07-12",
+      "guests": [
+        "chandler-bolt"
+      ],
+      "topics": [
+        "books",
+        "self-publishing",
+        "ai",
+        "monetization"
+      ],
+      "line": "Self versus traditional publishing, how much books earn, royalties versus backend, and AI in publishing.",
+      "seconds": 3757
+    },
+    {
+      "id": "GzcltoA3prU",
+      "title": "Noah Kagan on AppSumo’s plan for AI, the future of business & work, and fatherhood",
+      "short": "AppSumo's AI plan and fatherhood",
+      "date": "2026-02-13",
+      "guests": [
+        "noah-kagan"
+      ],
+      "topics": [
+        "ai",
+        "future of work",
+        "fatherhood",
+        "appsumo"
+      ],
+      "line": "Where AppSumo is going with AI, the future of business and work, and how fatherhood changed Noah.",
+      "seconds": 4845
+    },
+    {
+      "id": "22XzpvZvIoc",
+      "title": "Kunal Das: How to close $1m+ B2B deals",
+      "short": "Closing $1M+ B2B deals",
+      "date": "2026-04-10",
+      "guests": [
+        "kunal-das"
+      ],
+      "topics": [
+        "sales",
+        "b2b",
+        "cold email",
+        "networking",
+        "ai"
+      ],
+      "line": "How million-dollar B2B deals happen through warm intros, dinners, long deal cycles and short follow-ups.",
+      "seconds": 2604
+    },
+    {
+      "id": "mg1HhxqL8KI",
+      "title": "John Arrow's best marketing methods and using AI",
+      "short": "John Arrow's best marketing methods",
+      "date": "2026-05-07",
+      "guests": [
+        "john-arrow"
+      ],
+      "topics": [
+        "marketing",
+        "ai",
+        "agencies",
+        "startups"
+      ],
+      "line": "How John Arrow uses AI, his view of the agency model, and campaigns that grew Mutual Mobile.",
+      "seconds": 4197
+    },
+    {
+      "id": "hzitA2zH3Xc",
+      "title": "Tim Soulo of Ahrefs - Massive shifts in SEO industry, AEO, plus what content works (and doesn't)",
+      "short": "SEO, AEO and what still works",
+      "date": "2026-06-25",
+      "guests": [
+        "tim-soulo"
+      ],
+      "topics": [
+        "seo",
+        "aeo",
+        "ai",
+        "content marketing"
+      ],
+      "line": "How AI is changing SEO, and why first-hand experience and new topics still rank.",
+      "seconds": 4194
+    },
+    {
+      "id": "niJ-_CBD30U",
+      "title": "“The Ladders of Wealth” with Nathan Barry",
+      "short": "The Ladders of Wealth",
+      "date": "2026-11-15",
+      "guests": [
+        "nathan-barry"
+      ],
+      "topics": [
+        "wealth",
+        "skills",
+        "ai",
+        "newsletters"
+      ],
+      "line": "Nathan Barry's Ladders of Wealth, which skills make money, AI writing, and growing a newsletter.",
+      "seconds": 3992
+    }
+  ]
+}

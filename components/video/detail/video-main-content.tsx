@@ -8,7 +8,7 @@ import { formatDuration } from "@/util/format-duration";
 import { VideoDescription } from "@/components/video-description";
 import type { ExtendedVideo } from "@/types/video-detail";
 import { formatFileSize } from "@/util/format-file-size";
-import { EpisodePeople } from "@/components/demandbird/episode-people";
+import { EpisodePeople } from "@/components/kopywriting/episode-people";
 
 interface VideoMainContentProps {
   video: ExtendedVideo;
@@ -46,7 +46,7 @@ export function VideoMainContent({ video, onTimeSelect }: VideoMainContentProps)
           {video.duration ? <span>{formatDuration(video.duration)}</span> : null}
         </div>
 
-        <EpisodePeople title={video.title} />
+        <EpisodePeople video={video} />
 
         {/* Description flows like an article */}
         <div className="space-y-6">

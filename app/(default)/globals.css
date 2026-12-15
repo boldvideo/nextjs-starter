@@ -178,61 +178,43 @@
   }
 }
 
-/* ── DemandBird ────────────────────────────────────────────────────────────
-   Light = demandbird.com (marketing site). Dark = app.demandbird.com's dark
-   theme. Sampled from their pages 2026-12-14. These win over the generated
-   theme so the palette is exact, not derived. */
+/* ── Kopywriting ───────────────────────────────────────────────────────────
+   Sampled from kopywriting.com on 2026-12-15: cream paper, near-black ink,
+   red marker, a dark navy sidebar, Verdana for every word of body text and
+   hand lettering (PNG on his site; Patrick Hand here) for the big lines.
+   Light only, like his site. */
 html:root,
-html.light {
-  --radius: 12px;
-  --header-height: 116px;
-  --background: #fafaf8;
-  --surface: #ffffff;
-  --sunken: #fbfbf9;
-  --raised: #f1eee8;
-  --muted: #f1eee8;
-  --border: #e9e5dd;
-  --input: #dcd6cb;
-  --foreground: #1a1a18;
-  --muted-foreground: #5f5b55;
-  --dim: #7a756d;
-  --primary: #e8612d;
-  --primary-foreground: #ffffff;
-  --accent: #e8612d;
-  --accent-foreground: #ffffff;
-  --accent-text: #a3482a;
-  --ring: #e8612d;
-  --signal: #e8612d;
-  --signal-soft: rgba(232, 97, 45, 0.08);
-  --signal-line: rgba(232, 97, 45, 0.3);
-  --font-heading: var(--font-fraunces);
-  --font-body: var(--font-dm-sans);
-  color-scheme: light;
-}
+html.light,
 html.dark {
-  --header-height: 116px;
-  --background: #2a2724;
-  --surface: #363230;
-  --sunken: #24211f;
-  --raised: #3b3735;
-  --muted: #3b3735;
-  --border: #4e4843;
-  --input: #5c5550;
-  --foreground: #f2ece0;
-  --muted-foreground: #b5ada1;
-  --dim: #8f877c;
-  --primary: #f7a062;
-  --primary-foreground: #2a2724;
-  --accent: #f7a062;
-  --accent-foreground: #2a2724;
-  --accent-text: #f7a062;
-  --ring: #f7a062;
-  --signal: #f7a062;
-  --signal-soft: rgba(247, 160, 98, 0.1);
-  --signal-line: rgba(247, 160, 98, 0.32);
-  --font-heading: var(--font-fraunces);
-  --font-body: var(--font-dm-sans);
-  color-scheme: dark;
+  --radius: 10px;
+  --header-height: 64px;
+  --background: #fdf0d8;
+  --surface: #ffffff;
+  --sunken: #fbe9c8;
+  --raised: #f8e4bf;
+  --muted: #f8e4bf;
+  --border: #e3cfa6;
+  --input: #d9c194;
+  --foreground: #150900;
+  --muted-foreground: #5b4a39;
+  --dim: #85725d;
+  --primary: #e71d1d;
+  --primary-foreground: #ffffff;
+  --accent: #e71d1d;
+  --accent-foreground: #ffffff;
+  --accent-text: #c01717;
+  --ring: #e71d1d;
+  --signal: #e71d1d;
+  --signal-soft: rgba(231, 29, 29, 0.07);
+  --signal-line: rgba(231, 29, 29, 0.35);
+  --ink: #151a1f;
+  --ink-line: #151d23;
+  --leaf: #466e27;
+  --footer: #4e2f00;
+  --footer-text: #e6dbb3;
+  --font-heading: var(--font-patrick-hand);
+  --font-body: Verdana, Geneva, "DejaVu Sans", sans-serif;
+  color-scheme: light;
 }
 
 @layer base {
@@ -331,4 +313,36 @@ html.dark {
     scrollbar-width: thin;
     scrollbar-color: #3a3a35 transparent;
   }
+}
+
+/* Kopywriting pieces: his white cards with a 2px ink border, and hand lettering. */
+@layer components {
+  .k-card {
+    background: var(--surface);
+    border: 2px solid var(--ink-line);
+    border-radius: 10px;
+    box-shadow: 0 2px 0 rgba(21, 9, 0, 0.9);
+  }
+  .k-card-hover {
+    transition: transform 120ms ease, box-shadow 120ms ease;
+  }
+  .k-card-hover:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 rgba(21, 9, 0, 0.9);
+  }
+  .font-hand {
+    font-family: var(--font-patrick-hand), "Comic Sans MS", cursive;
+    letter-spacing: 0.005em;
+  }
+  .k-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 6px;
+    font-weight: 700;
+    padding: 0.7rem 1.15rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .k-card-hover:hover { transform: none; }
 }

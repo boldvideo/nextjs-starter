@@ -5,7 +5,7 @@ import { getPortalConfig, PortalSettings } from "@/lib/portal-config";
 import { LibraryHomepage } from "@/components/home/library-homepage";
 import { AssistantHomepage } from "@/components/home/assistant-homepage";
 import { EmptyHomepage } from "@/components/home/empty-homepage";
-import { DemandbirdHome } from "@/components/demandbird/home";
+import { KopywritingHome } from "@/components/kopywriting/home";
 
 // How often this page should revalidate (in seconds)
 export const revalidate = 60;
@@ -37,8 +37,8 @@ async function getHomeData(): Promise<{
     videos = videosResponse?.data ?? null;
   }
 
-  if (settings?.account?.slug === "demandbird") {
-    const all = await client.videos.list(60);
+  if (settings?.account?.slug === "kopywritingkourse") {
+    const all = await client.videos.list(100);
     videos = all?.data ?? null;
   }
   const heroContent = null;
@@ -58,8 +58,8 @@ export default async function Home(): Promise<React.JSX.Element> {
   const playlistShowAllVideos = process.env.PLAYLIST_SHOW_ALL_VIDEOS === 'true';
   const playlistStandaloneLinks = process.env.PLAYLIST_STANDALONE_LINKS === 'true';
 
-  if (settings?.account?.slug === "demandbird") {
-    return <DemandbirdHome videos={videos ?? []} />;
+  if (settings?.account?.slug === "kopywritingkourse") {
+    return <KopywritingHome videos={videos ?? []} />;
   }
 
   // Render appropriate homepage based on configuration

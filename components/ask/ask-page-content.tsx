@@ -11,7 +11,7 @@ import {
 } from "@/hooks/use-ai-ask-stream";
 import { useSettings } from "@/components/providers/settings-provider";
 import { getPortalConfig } from "@/lib/portal-config";
-import { CompanyControl } from "@/components/shiftai/company";
+import { BusinessPill } from "@/components/kopywriting/business";
 import { cn } from "@/lib/utils";
 import { AskCitation } from "@/lib/ask";
 import { AskMessageCard } from "./ask-message-card";
@@ -466,7 +466,7 @@ export function AskPageContent({ conversationId: routeConversationId }: AskPageC
                 </span>
               </div>
               <div className="flex items-center gap-2">
-              {settings?.account?.slug === "shiftai" && <CompanyControl />}
+              {settings?.account?.slug === "kopywritingkourse" && <BusinessPill />}
               <button
                 onClick={handleReset}
                 className={cn(

@@ -20,6 +20,7 @@ import {
   Charis_SIL,
   Bebas_Neue,
   DM_Mono,
+  Patrick_Hand,
 } from "next/font/google";
 
 // Pre-load all fonts at build time
@@ -119,6 +120,13 @@ const fraunces = Fraunces({
   display: "swap",
 });
 
+const patrickHand = Patrick_Hand({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-patrick-hand",
+  display: "swap",
+});
+
 const dmSans = DM_Sans({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
@@ -180,6 +188,7 @@ export const fontInstances = {
   spaceGrotesk,
   dmSans,
   fraunces,
+  patrickHand,
   jetbrainsMono,
   poppins,
   charisSil,
@@ -206,6 +215,7 @@ const fontNameToVar: Record<string, string> = {
   "Space Grotesk": "var(--font-space-grotesk)",
   "DM Sans": "var(--font-dm-sans)",
   "Fraunces": "var(--font-fraunces)",
+  "Patrick Hand": "var(--font-patrick-hand)",
   "JetBrains Mono": "var(--font-jetbrains-mono)",
   "Poppins": "var(--font-poppins)",
   "Charis SIL": "var(--font-charis-sil)",

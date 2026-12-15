@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { askLabel } from "@/lib/utils";
 import { Wordmark } from "@/components/shiftai/wordmark";
-import { SiteHeader } from "@/components/demandbird/site-chrome";
+import { SiteHeader } from "@/components/kopywriting/site-chrome";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { MobileMenu } from "./mobile-menu";
 import UserMenu from "@/components/auth/user-menu";
@@ -50,7 +50,7 @@ export function Header({
   // Logo scales with header height
   // Desktop: header height minus 24px for visual breathing room
   // Mobile: fixed 32px (h-8)
-  if (settings?.account?.slug === "demandbird") {
+  if (settings?.account?.slug === "kopywritingkourse") {
     return <SiteHeader />;
   }
 

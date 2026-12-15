@@ -9,7 +9,8 @@ import type { MuxPlayerVideoLike } from "@/components/players/player-mux";
 import { VideoJsMuxPlayer } from "@/components/players/player-videojs-mux";
 import { getCanonicalVideoPath } from "@/lib/video-path";
 import { sourceUrl, type SourceOpen } from "@/lib/source-engagement";
-import { HOST, PEOPLE, episodeFor } from "@/lib/demandbird/show";
+import { HOST, interviewFor, peopleOf } from "@/lib/kopywriting/show";
+import { Face } from "@/components/kopywriting/face";
 
 interface FramePreview {
   citation: AskCitation;
@@ -158,7 +159,8 @@ export function AskSourcesRail({
             {(() => {
               const first = g.items[0];
               const canFrame = first.playbackId && first.playbackPolicy !== "signed" && !first.playbackToken;
-              const show = episodeFor(g.title);
+              const show = interviewFor({ title: g.title });
+              const guestsOf = show ? peopleOf(show) : [];
               return (
                 <button
                   type="button"
@@ -173,17 +175,16 @@ export function AskSourcesRail({
                       className="mb-2.5 aspect-video w-full rounded-lg border border-border object-cover transition-opacity group-hover/ep:opacity-90"
                     />
                   )}
-                  <span className="block text-[13px] font-semibold leading-snug text-foreground line-clamp-2">{g.title}</span>
+                  <span className="block text-[13px] font-semibold leading-snug text-foreground line-clamp-2">{show?.short ?? g.title}</span>
                   {show && (
                     <span className="mt-1.5 flex items-center gap-2">
                       <span className="flex">
-                        {[HOST, ...show.guests.map((x) => PEOPLE[x])].map((p, i) => (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img key={p.slug} src={p.photo} alt="" className={`h-5 w-5 rounded-full object-cover ring-2 ring-background ${i ? "-ml-1.5" : ""}`} />
+                        {[HOST, ...guestsOf].map((p, i) => (
+                          <Face key={p.slug} person={p} size={22} className={i ? "-ml-1.5" : ""} />
                         ))}
                       </span>
                       <span className="truncate text-[11.5px] text-muted-foreground">
-                        with {show.guests.map((x) => PEOPLE[x].name.split(" ")[0]).join(" & ")}
+                        {guestsOf.length ? `with ${guestsOf.map((x) => x.name.split(" ")[0]).join(" & ")}` : "Neville Medhora"}
                       </span>
                     </span>
                   )}
