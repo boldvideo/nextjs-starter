@@ -1,4 +1,5 @@
 import { getTenantContext } from "@/lib/get-tenant-context";
+import { resolvePointers, type PointerLookups } from "@/lib/answer-pointers";
 
 export async function GET(
   request: Request,
@@ -16,7 +17,16 @@ export async function GET(
 
   try {
     const conversation = await context.client.ai.getConversation(conversationId);
-    return Response.json(conversation);
+    // Stored assistant messages keep Bold's pointers; give them stills and
+    // slugs like a live answer, looking each video up once.
+    const lookups: PointerLookups = new Map();
+    const messages = await Promise.all(
+      (conversation.messages ?? []).map(async (message) => {
+        const raw = (message as { pointers?: unknown }).pointers;
+        return raw ? { ...message, pointers: await resolvePointers(context.client, raw, lookups) } : message;
+      })
+    );
+    return Response.json({ ...conversation, messages });
   } catch (error) {
     console.error("[AI Ask] Failed to fetch conversation:", error);
     

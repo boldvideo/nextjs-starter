@@ -4,6 +4,7 @@ import type { PlaybackSource } from "@boldvideo/bold-js";
 import { useState, useCallback, useRef, useEffect } from "react";
 import { AskCitation } from "@/lib/ask";
 import { AnswerInteraction } from "@/lib/source-engagement";
+import type { AnswerPointer } from "@/lib/answer-pointers";
 
 export interface ChatAttachment {
   id: string;
@@ -31,6 +32,7 @@ export interface AIAskMessage {
    */
   citationSources?: AIAskSource[];
   attachments?: ChatAttachment[];
+  pointers?: AnswerPointer[];
 }
 
 export interface AIAskSource extends PlaybackSource {
@@ -89,6 +91,7 @@ interface ConversationHistoryMessage {
   content: string;
   sources?: BackendSource[];
   attachments?: BackendAttachment[];
+  pointers?: AnswerPointer[];
   insertedAt: string;
 }
 
@@ -297,7 +300,7 @@ export function useAIAskStream(options: UseAIAskStreamOptions = {}) {
               case "message_complete": {
                 interaction.complete(event.interactionId);
                 setMessages(prev => prev.map(message => message.id === messageId
-                  ? { ...message, interactionId: event.interactionId, messageId: event.messageId } : message));
+                  ? { ...message, interactionId: event.interactionId, messageId: event.messageId, pointers: event.pointers } : message));
                 if (event.conversationId) {
                   setConversationId(event.conversationId);
                 }
@@ -589,6 +592,7 @@ export function useAIAskStream(options: UseAIAskStreamOptions = {}) {
           type: msg.role === "user" ? "text" : "answer",
           sources: msg.sources?.map(normalizeBackendSource),
           attachments: msg.attachments?.map(normalizeBackendAttachment),
+          pointers: msg.pointers,
         });
       }
 

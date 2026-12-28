@@ -63,9 +63,11 @@ export function useAIAssistant({ onAskQuestion }: UseAIAssistantProps) {
         // Update the last assistant message if it was empty (placeholder)
         if (lastMessage?.role === "assistant" && lastMessage.content === "") {
           const updated = [...prev];
+          // A 403 is a refusal; retrying won't change it.
+          const refused = (error as { code?: string }).code === "upstream_403";
           updated[updated.length - 1] = {
             role: "assistant",
-            content: `Error: ${error.message}. Please try again.`,
+            content: refused ? error.message : `Error: ${error.message}. Please try again.`,
           };
           return updated;
         }

@@ -103,18 +103,24 @@ function asyncIterableToStream(
   return new ReadableStream({
     async pull(controller) {
       try {
-        const { done, value } = await iterator.next();
+        // Read until there is something to send: a pull that enqueues nothing
+        // is not called again, which would stall the stream on events that
+        // produce no output (message_start, sources).
+        while (true) {
+          const { done, value } = await iterator.next();
 
-        if (done) {
-          controller.enqueue(encoder.encode(`data: ${formatDone(state)}\n\n`));
-          controller.enqueue(encoder.encode("data: [DONE]\n\n"));
-          controller.close();
-          return;
-        }
+          if (done) {
+            controller.enqueue(encoder.encode(`data: ${formatDone(state)}\n\n`));
+            controller.enqueue(encoder.encode("data: [DONE]\n\n"));
+            controller.close();
+            return;
+          }
 
-        const sseData = formatSSE(value, state);
-        if (sseData) {
-          controller.enqueue(encoder.encode(`data: ${sseData}\n\n`));
+          const sseData = formatSSE(value, state);
+          if (sseData) {
+            controller.enqueue(encoder.encode(`data: ${sseData}\n\n`));
+            return;
+          }
         }
       } catch (error) {
         controller.enqueue(

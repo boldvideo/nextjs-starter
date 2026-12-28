@@ -76,10 +76,13 @@ export function useAIStream({
 
         if (!response.ok) {
           const error = await response.json().catch(() => null);
-          throw new Error(
-            error?.message ||
-              error?.content ||
-              `Chat request failed (${response.status} ${response.statusText})`
+          throw Object.assign(
+            new Error(
+              error?.message ||
+                error?.content ||
+                `Chat request failed (${response.status} ${response.statusText})`
+            ),
+            { code: error?.code }
           );
         }
 

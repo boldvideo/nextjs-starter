@@ -1,5 +1,6 @@
-import { getTenantContext } from "@/lib/get-tenant-context";
+import { getTenantContext, type TenantContext } from "@/lib/get-tenant-context";
 import { portalClient } from "@/lib/portal-client";
+import { resolvePointers, type AnswerPointer, type PointerLookups } from "@/lib/answer-pointers";
 import type { AIEvent, PlaybackSource, Segment } from "@boldvideo/bold-js";
 
 export const runtime = "nodejs";
@@ -17,6 +18,7 @@ interface StreamState {
   accumulatedAnswer: string;
   sources: Segment[];
   conversationId?: string;
+  pointers?: AnswerPointer[];
 }
 
 function formatSSE(event: AIEvent, state: StreamState): string | null {
@@ -86,6 +88,7 @@ function formatSSE(event: AIEvent, state: StreamState): string | null {
           cited: s.cited,
         })),
         conversationId: event.conversationId || state.conversationId,
+        pointers: state.pointers,
         usage: event.usage,
         context: event.context,
         user_attachments: userAttachments?.map((a) => ({
@@ -157,6 +160,7 @@ function formatSSE(event: AIEvent, state: StreamState): string | null {
 
 function asyncIterableToStream(
   iterable: AsyncIterable<AIEvent>,
+  client: TenantContext["client"],
   conversationId?: string
 ): ReadableStream<Uint8Array> {
   const encoder = new TextEncoder();
@@ -165,11 +169,19 @@ function asyncIterableToStream(
     sources: [],
     conversationId,
   };
+  let pointers: Promise<AnswerPointer[]> | undefined;
+  const lookups: PointerLookups = new Map();
 
   return new ReadableStream({
     start(controller) {
       (async () => {
         for await (const event of iterable) {
+          // Bold sends `pointers` as its own event before message_complete,
+          // and may repeat them on it. Look the videos up as soon as they
+          // arrive; the client gets them once, on message_complete.
+          const rawPointers = (event as { pointers?: unknown }).pointers;
+          if (rawPointers) pointers = resolvePointers(client, rawPointers, lookups);
+          if (event.type === "message_complete") state.pointers = await pointers;
           const sseData = formatSSE(event, state);
           if (sseData) {
             controller.enqueue(encoder.encode(`data: ${sseData}\n\n`));
@@ -260,6 +272,7 @@ export async function POST(request: Request) {
 
     const responseStream = asyncIterableToStream(
       stream as AsyncIterable<AIEvent>,
+      context.client,
       conversationId
     );
 

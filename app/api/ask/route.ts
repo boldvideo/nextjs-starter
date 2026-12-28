@@ -77,8 +77,12 @@ function readableMessage(error: unknown, upstreamStatus?: number): string {
   if (upstreamStatus === 404) {
     return "This video's assistant isn't available. It may have been unpublished or is still processing.";
   }
-  if (upstreamStatus === 401 || upstreamStatus === 403) {
+  if (upstreamStatus === 401) {
     return "The assistant isn't authorized for this video. Please contact support.";
+  }
+  // A video left out of chat, or an account without AI.
+  if (upstreamStatus === 403) {
+    return "The assistant can't answer questions about this video.";
   }
   if (upstreamStatus === 429) {
     return "Too many questions at once. Please wait a moment and try again.";

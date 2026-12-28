@@ -25,6 +25,15 @@ const signedSource = { id: "c_signed", video_id: signedVideo.id, title: signedVi
   timestamp: 83, timestamp_end: 95, text: "Signed source", playback_id: signedVideo.playback_id,
   playback_policy: "signed", playback_token: playbackToken, storyboard_token: storyboardToken,
   thumbnail: signedVideo.thumbnail };
+// BOLD-2423: ChatPointer as Bold's OpenAPI spec describes it (`pointers` event, message_complete, history).
+const pointers = [
+  { video_id: nextVideo.id, title: nextVideo.title, collection_id: "44444444-4444-4444-8444-444444444444",
+    canonical_url: null, moments: [{ timestamp: 754, timestamp_end: 790, timestamp_url: null }] },
+  { video_id: signedVideo.id, title: null, collection_id: "44444444-4444-4444-8444-444444444444",
+    canonical_url: "https://example.com/watch/signed-demo",
+    moments: [{ timestamp: 3725, timestamp_end: 3760, timestamp_url: "https://example.com/watch/signed-demo?t=3725" }] },
+];
+const missingPointer = { ...pointers[0], video_id: "missing-video", title: "Unpublished call" };
 const settings = {
   name: "Bold Learning", slug: "voice-test", logo_url: "/bold-logo.svg",
   account: { id: "voice-test", name: "Bold Learning", subdomain: "voice-test", ai: {
@@ -74,6 +83,21 @@ createServer((request, response) => {
     }] }));
     return;
   }
+  if (url.pathname === "/api/v1/ai/chat/pointer-history" && request.method === "GET") {
+    const at = (s: number) => new Date(Date.UTC(2026, 11, 1, 9, 0, s)).toISOString();
+    response.end(JSON.stringify({ conversation_id: "pointer-history", messages: [
+      { id: "pointer-q2", role: "user", content: "And without links?", inserted_at: at(3) },
+      { id: "pointer-a2", role: "assistant", content: "Watch [1].", inserted_at: at(4) },
+      { id: "pointer-q1", role: "user", content: "pointers please", inserted_at: at(1) },
+      { id: "pointer-a1", role: "assistant", content: "Watch [1] and [01:23] for pricing.", pointers, inserted_at: at(2) },
+    ] }));
+    return;
+  }
+  if (url.pathname.endsWith("/videos/missing-video")) {
+    response.statusCode = 404;
+    response.end(JSON.stringify({ code: "not_found", message: "Video not found" }));
+    return;
+  }
   if (url.pathname === "/test/settings-requests") {
     if (request.method === "DELETE") settingsRequests = 0;
     response.end(JSON.stringify(settingsRequests));
@@ -98,6 +122,13 @@ createServer((request, response) => {
       const interactionId = crypto.randomUUID();
       const messageId = input.prompt?.includes("no-message-id") ? undefined : crypto.randomUUID();
       chats.push({ ...input, path: url.pathname, interactionId, messageId });
+      if (input.prompt?.includes("refuse") || input.prompt?.includes("forbidden") || input.prompt?.includes("unauthorized")) {
+        response.statusCode = input.prompt.includes("unauthorized") ? 401 : 403;
+        response.end(JSON.stringify(input.prompt.includes("refuse")
+          ? { type: "error", code: "video_not_answerable", message: "This live call is for members. Find it in the Calls library.", retryable: false }
+          : { type: "error", code: "ai_not_enabled", message: "AI is not enabled for this account", retryable: false }));
+        return;
+      }
       const source = input.prompt?.includes("signed") ? {
         ...signedSource,
         ...(input.prompt.includes("no-poster") ? { thumbnail: null, storyboard_token: null } : {}),
@@ -107,12 +138,22 @@ createServer((request, response) => {
         ? `Watch [1]. **Episode 8 ("${video.title}")**.`
         : "Watch [1] and [01:23] for pricing.";
       response.setHeader("Content-Type", "text/event-stream");
+      if (input.prompt?.includes("pointers") || input.prompt?.includes("quiet start")) {
+        response.write(`data: ${JSON.stringify({ type: "message_start", conversation_id: "pointer-history" })}\n\n`);
+      }
       if (input.prompt?.includes("signed")) {
         response.write(`data: ${JSON.stringify({ type: "citation_map", citation_map: { c_signed: source } })}\n\n`);
       }
       response.write(`data: ${JSON.stringify({ type: "sources", sources: [source] })}\n\n`);
       response.write(`data: ${JSON.stringify({ type: "text_delta", delta: content })}\n\n`);
-      setTimeout(() => response.end(`data: ${JSON.stringify({ type: "message_complete", content, citations: [source], message_id: messageId, interaction_id: input.prompt === "no-id" ? null : interactionId, response_type: "answer" })}\n\ndata: [DONE]\n\n`), input.prompt?.includes("pending") ? 2500 : 0);
+      // "pointers": their own event, after text and before message_complete.
+      // "pointers on complete": only on message_complete, one of them unpublished.
+      const onComplete = input.prompt?.includes("pointers on complete");
+      if (input.prompt?.includes("pointers") && !onComplete) {
+        response.write(`data: ${JSON.stringify({ type: "pointers", pointers })}\n\n`);
+      }
+      setTimeout(() => response.end(`data: ${JSON.stringify({ type: "message_complete", content, citations: [source], message_id: messageId, interaction_id: input.prompt === "no-id" ? null : interactionId, response_type: "answer",
+        ...(onComplete ? { pointers: [missingPointer, pointers[0]] } : {}) })}\n\ndata: [DONE]\n\n`), input.prompt?.includes("pending") ? 2500 : 0);
     });
     return;
   }
@@ -159,7 +200,7 @@ createServer((request, response) => {
   }
   if (path.includes("settings")) settingsRequests++;
   const data = path.includes("settings") ? settings
-    : path.includes("/videos/") && !path.includes("/latest") ? (path.includes("signed-demo") ? {
+    : path.includes("/videos/") && !path.includes("/latest") ? (path.includes("signed-demo") || path.includes(signedVideo.id) ? {
       ...signedVideo, ...(path.includes("no-storyboard") ? { storyboard_token: null, slug: "signed-demo-no-storyboard" } : {}),
     } : path.includes(nextVideo.slug) || path.includes(nextVideo.id) ? nextVideo : video)
     : path.includes("/playlists/") ? { id: path.includes("signed-test") ? "signed-test" : "test",

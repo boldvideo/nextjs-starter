@@ -26,6 +26,7 @@ import { useStreamingScroll } from "@/hooks/use-streaming-scroll";
 import { ScrollToLiveButton } from "@/components/ui/scroll-to-live-button";
 import { AttachmentThumbnails } from "@/components/chat/attachment-thumbnails";
 import { PoweredByBold } from "@/components/powered-by-bold";
+import { AnswerPointers } from "@/components/answer-pointers";
 import { AnswerInteraction, SourceOpen } from "@/lib/source-engagement";
 
 type PageState =
@@ -541,6 +542,10 @@ export function AskPageContent({ conversationId: routeConversationId }: AskPageC
                         selectedCitationId={selectedCitation?.id}
                       />
                     </div>
+                  )}
+
+                  {!isCurrentlyStreaming && (
+                    <AnswerPointers pointers={pair.assistantMessage?.pointers} />
                   )}
 
                   {/* Divider between Q&A pairs (not after the last one) */}
