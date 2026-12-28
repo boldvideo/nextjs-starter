@@ -10,11 +10,9 @@ import { formatDuration } from "@/util/format-duration";
  */
 export function AnswerPointers({
   pointers,
-  target,
   className,
 }: {
   pointers?: AnswerPointer[];
-  target?: "_blank";
   className?: string;
 }) {
   if (!pointers?.length) return null;
@@ -27,7 +25,6 @@ export function AnswerPointers({
           <li key={`${pointer.videoId}-${pointer.time}`}>
             <Link
               href={buildVideoUrl({ id: pointer.videoId, slug: pointer.slug }, { time: pointer.time })}
-              target={target}
               className={cn(
                 "-mx-2 flex items-center gap-3 rounded-lg p-2 transition-colors",
                 "hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"

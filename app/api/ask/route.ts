@@ -1,4 +1,4 @@
-import { BoldChatError, streamAIQuestion } from "../../../lib/ai-question";
+import { streamAIQuestion } from "../../../lib/ai-question";
 
 export const runtime = "nodejs";
 export const maxDuration = 300; // 5 minutes for web search support
@@ -77,8 +77,12 @@ function readableMessage(error: unknown, upstreamStatus?: number): string {
   if (upstreamStatus === 404) {
     return "This video's assistant isn't available. It may have been unpublished or is still processing.";
   }
-  if (upstreamStatus === 401 || upstreamStatus === 403) {
+  if (upstreamStatus === 401) {
     return "The assistant isn't authorized for this video. Please contact support.";
+  }
+  // A video left out of chat, or an account without AI.
+  if (upstreamStatus === 403) {
+    return "The assistant can't answer questions about this video.";
   }
   if (upstreamStatus === 429) {
     return "Too many questions at once. Please wait a moment and try again.";
@@ -141,11 +145,6 @@ export async function POST(request: Request) {
 
     const status =
       upstreamStatus === undefined ? 500 : upstreamStatus >= 500 ? 502 : upstreamStatus;
-
-    // Bold explains why this video's collection is left out of chat; show its words.
-    if (error instanceof BoldChatError && error.code === "video_not_answerable") {
-      return errorResponse(error.message, status, error.code);
-    }
 
     return errorResponse(
       readableMessage(error, upstreamStatus),

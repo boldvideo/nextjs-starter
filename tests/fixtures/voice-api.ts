@@ -122,8 +122,8 @@ createServer((request, response) => {
       const interactionId = crypto.randomUUID();
       const messageId = input.prompt?.includes("no-message-id") ? undefined : crypto.randomUUID();
       chats.push({ ...input, path: url.pathname, interactionId, messageId });
-      if (input.prompt?.includes("refuse") || input.prompt?.includes("forbidden")) {
-        response.statusCode = 403;
+      if (input.prompt?.includes("refuse") || input.prompt?.includes("forbidden") || input.prompt?.includes("unauthorized")) {
+        response.statusCode = input.prompt.includes("unauthorized") ? 401 : 403;
         response.end(JSON.stringify(input.prompt.includes("refuse")
           ? { type: "error", code: "video_not_answerable", message: "This live call is for members. Find it in the Calls library.", retryable: false }
           : { type: "error", code: "ai_not_enabled", message: "AI is not enabled for this account", retryable: false }));
@@ -138,7 +138,7 @@ createServer((request, response) => {
         ? `Watch [1]. **Episode 8 ("${video.title}")**.`
         : "Watch [1] and [01:23] for pricing.";
       response.setHeader("Content-Type", "text/event-stream");
-      if (input.prompt?.includes("pointers")) {
+      if (input.prompt?.includes("pointers") || input.prompt?.includes("quiet start")) {
         response.write(`data: ${JSON.stringify({ type: "message_start", conversation_id: "pointer-history" })}\n\n`);
       }
       if (input.prompt?.includes("signed")) {

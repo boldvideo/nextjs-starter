@@ -11,10 +11,9 @@ interface ChatTabProps {
   video: ExtendedVideo;
   settings: Settings | null;
   compact?: boolean;
-  linkTarget?: "_blank";
 }
 
-export default function ChatTab({ video, settings, compact = true, linkTarget }: ChatTabProps) {
+export default function ChatTab({ video, settings, compact = true }: ChatTabProps) {
   const { setHasUnreadMessage, hasUnreadMessage } = useAIAssistantContext();
   // Single source of truth for AI name/avatar/greeting (account.ai settings)
   const aiConfig = getPortalConfig(settings).ai;
@@ -42,7 +41,6 @@ export default function ChatTab({ video, settings, compact = true, linkTarget }:
         greeting={aiConfig.greeting}
         isEmbedded={true}
         compact={compact}
-        linkTarget={linkTarget}
         className="flex-1 h-full border-none shadow-none"
       />
     </div>

@@ -154,11 +154,11 @@ export function useAIStream({
                   case "complete":
                     interaction?.complete(data.interactionId);
                     setMessages(prev => prev.map(message => message.interaction === interaction
-                      ? { ...message, interactionId: data.interactionId, messageId: data.messageId, pointers: data.pointers } : message));
+                      ? { ...message, interactionId: data.interactionId, messageId: data.messageId } : message));
                     // Final answer payload; `done` carries the conversation id.
                     break;
                   case "error":
-                    throw Object.assign(new Error(data.content || data.message), { code: data.code });
+                    throw new Error(data.content || data.message);
                   case "done":
                     // Capture conversation_id from backend response
                     if (data.conversation_id) {

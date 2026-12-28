@@ -58,36 +58,23 @@ test("Ask: an answer without pointers shows nothing extra", async ({ page }) => 
   await expect(page.getByText("Also covers this")).toHaveCount(0);
 });
 
-test("Video chat: links under the answer, and Bold's refusal shown as written", async ({ page, request }) => {
+test("Video chat: a 403 shows the refusal on its own; a 401 keeps the support message", async ({ page }) => {
   await page.goto("/v/voice-demo");
-  await ask(page, "pointers please");
-  await expect(pointerLists(page)).toHaveCount(1);
-  await expectBothPointers(page);
+  const refusal = "The assistant can't answer questions about this video.";
+  // Left-out video and account without AI read the same, without the "Error: … Please try again." wrapper.
+  for (const prompt of ["refuse", "forbidden"]) {
+    await ask(page, prompt);
+    await expect(page.getByText(refusal, { exact: true }).filter({ visible: true }).last()).toBeVisible();
+  }
+  await expect(page.getByText(refusal, { exact: true }).filter({ visible: true })).toHaveCount(2);
+  await expect(page.getByText(/This live call|AI is not enabled/)).toHaveCount(0);
 
-  await ask(page, "no links here");
-  await expect(page.getByRole("button", { name: "Good answer", exact: true }).filter({ visible: true })).toHaveCount(2);
-  await expect(pointerLists(page)).toHaveCount(1);
-  // The follow-up continues Bold's conversation, with the body the SDK used to send.
-  const chats = await (await request.get("http://127.0.0.1:4311/test/chats")).json();
-  expect(chats.at(-1)).toMatchObject({
-    path: "/api/v1/ai/videos/11111111-1111-4111-8111-111111111111/chat/pointer-history",
-  });
-  expect(Object.keys(chats.at(-1)).filter((key) => !["path", "interactionId", "messageId"].includes(key)).sort())
-    .toEqual(["channel", "client_name", "prompt"]);
-
-  await ask(page, "refuse");
-  await expect(page.getByText("This live call is for members. Find it in the Calls library.", { exact: true })
-    .filter({ visible: true })).toBeVisible();
-
-  // Any other 403 keeps the portal's own message.
-  await ask(page, "forbidden");
-  await expect(page.getByText("The assistant isn't authorized for this video", { exact: false })
-    .filter({ visible: true })).toBeVisible();
-  await expect(page.getByText("AI is not enabled for this account")).toHaveCount(0);
+  await ask(page, "unauthorized");
+  await expect(page.getByText(/^Error: The assistant isn't authorized for this video/).filter({ visible: true })).toBeVisible();
 });
 
-test("Embed: links open in a new tab instead of inside the customer's iframe", async ({ page }) => {
-  await page.goto("/e/voice-demo?chat=1");
-  await ask(page, "pointers please");
-  await expect(pointerLists(page).getByRole("link").first()).toHaveAttribute("target", "_blank");
+test("Video chat: events with nothing to send (message_start, sources) do not stall the answer", async ({ page }) => {
+  await page.goto("/v/voice-demo");
+  await ask(page, "quiet start");
+  await expect(page.getByRole("button", { name: "Good answer", exact: true }).filter({ visible: true })).toHaveCount(1);
 });

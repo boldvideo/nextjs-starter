@@ -6,7 +6,6 @@ import remarkGfm from "remark-gfm";
 import { X, Send, Mic, Play } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { AnswerFeedback } from "@/components/answer-feedback";
-import { AnswerPointers } from "@/components/answer-pointers";
 import { useAIAssistant } from "./use-ai-assistant";
 import { useAIStream } from "./use-ai-stream";
 import { timestampToSeconds } from "@/lib/utils/time";
@@ -42,8 +41,6 @@ interface AIAssistantProps {
   isEmbedded?: boolean;
   /** Compact mode for embeds - hides avatar header, uses minimal styling */
   compact?: boolean;
-  /** Where links to other videos open; the embed opens them in a new tab */
-  linkTarget?: "_blank";
 }
 
 /**
@@ -188,7 +185,6 @@ export const AIAssistant = ({
   endpoint,
   isEmbedded = false, // Default to floating mode
   compact = false, // Compact mode for embeds
-  linkTarget,
 }: AIAssistantProps) => {
   const { onTimeClick } = useAIAssistantContext();
   const voice = useVideoVoice();
@@ -585,9 +581,6 @@ export const AIAssistant = ({
                 )}
               {message.role === "assistant" && !isStreamingMessage && message.messageId && (
                 <AnswerFeedback key={message.messageId} messageId={message.messageId} />
-              )}
-              {!isStreamingMessage && (
-                <AnswerPointers pointers={message.pointers} target={linkTarget} className="mt-3" />
               )}
             </div>
           </div>

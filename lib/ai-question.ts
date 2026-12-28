@@ -1,8 +1,7 @@
 import "server-only";
 
-import { getTenantContext, type TenantContext } from "@/lib/get-tenant-context";
+import { getTenantContext } from "@/lib/get-tenant-context";
 import { portalClient } from "@/lib/portal-client";
-import { resolvePointers, type AnswerPointer, type PointerLookups } from "@/lib/answer-pointers";
 import type { AIEvent, Segment } from "@boldvideo/bold-js";
 
 export type Message = {
@@ -19,14 +18,6 @@ interface StreamState {
   accumulatedAnswer: string;
   sources: Segment[];
   conversationId?: string;
-  pointers?: AnswerPointer[];
-}
-
-/** A failed chat request, with Bold's `code` and `message` from the body. */
-export class BoldChatError extends Error {
-  constructor(readonly status: number, readonly code?: string, message?: string) {
-    super(message || `Bold chat request failed (${status})`);
-  }
 }
 
 function toCitations(sources: Segment[]) {
@@ -70,7 +61,6 @@ function formatSSE(event: AIEvent, state: StreamState): string | null {
           text: event.content || state.accumulatedAnswer,
           citations: toCitations(event.citations || state.sources),
         },
-        pointers: state.pointers,
       });
     }
 
@@ -100,16 +90,13 @@ function formatDone(state: StreamState): string {
 }
 
 function asyncIterableToStream(
-  iterable: AsyncIterable<AIEvent>,
-  client: TenantContext["client"]
+  iterable: AsyncIterable<AIEvent>
 ): ReadableStream<Uint8Array> {
   const encoder = new TextEncoder();
   const state: StreamState = {
     accumulatedAnswer: "",
     sources: [],
   };
-  let pointers: Promise<AnswerPointer[]> | undefined;
-  const lookups: PointerLookups = new Map();
 
   const iterator = iterable[Symbol.asyncIterator]();
 
@@ -118,7 +105,7 @@ function asyncIterableToStream(
       try {
         // Read until there is something to send: a pull that enqueues nothing
         // is not called again, which would stall the stream on events that
-        // produce no output (message_start, sources, pointers).
+        // produce no output (message_start, sources).
         while (true) {
           const { done, value } = await iterator.next();
 
@@ -129,11 +116,6 @@ function asyncIterableToStream(
             return;
           }
 
-          // Pointers arrive as their own event before message_complete (and may
-          // repeat on it). Look the videos up early; send them on `complete`.
-          const rawPointers = (value as { pointers?: unknown }).pointers;
-          if (rawPointers) pointers = resolvePointers(client, rawPointers, lookups);
-          if (value.type === "message_complete") state.pointers = await pointers;
           const sseData = formatSSE(value, state);
           if (sseData) {
             controller.enqueue(encoder.encode(`data: ${sseData}\n\n`));
@@ -155,78 +137,8 @@ function asyncIterableToStream(
   });
 }
 
-const camelize = (value: unknown): unknown =>
-  Array.isArray(value)
-    ? value.map(camelize)
-    : value !== null && typeof value === "object"
-      ? Object.fromEntries(
-          Object.entries(value).map(([key, v]) => [
-            key.replace(/_([a-z0-9])/g, (_, c: string) => c.toUpperCase()),
-            camelize(v),
-          ])
-        )
-      : value;
-
 /**
- * Bold's chat events, read like bold-js's `ai.chat` (same URL, headers and
- * body; camelized events; stops at message_complete or error).
- *
- * The SDK isn't used here because bold-js 2.5 drops the body of a failed
- * request, and with it Bold's reason for refusing to chat about a video
- * (403 `video_not_answerable`). This reads that reason from the raw response.
- */
-async function openChat(
-  context: TenantContext,
-  path: string,
-  body: Record<string, unknown>
-): Promise<AsyncIterable<AIEvent>> {
-  const base = context.baseURL.endsWith("/") ? context.baseURL : `${context.baseURL}/`;
-  const response = await fetch(new URL(path, base), {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "text/event-stream",
-      Authorization: context.tenantToken,
-    },
-    body: JSON.stringify(body),
-  });
-  if (!response.ok) {
-    const error = await response.json().catch(() => null);
-    throw new BoldChatError(response.status, error?.code, error?.message);
-  }
-  if (!response.body) throw new Error("Bold chat response has no body");
-  const reader = response.body.getReader();
-
-  return (async function* () {
-    const decoder = new TextDecoder();
-    let buffer = "";
-    try {
-      while (true) {
-        const { done, value } = await reader.read();
-        buffer += decoder.decode(value, { stream: !done });
-        const blocks = buffer.split(/\r?\n\r?\n/);
-        buffer = done ? "" : blocks.pop() || "";
-        for (const block of blocks) {
-          const data = block.split(/\r?\n/).find((line) => line.trim().startsWith("data:"));
-          let event: AIEvent;
-          try {
-            event = camelize(JSON.parse(data?.trim().slice(5) ?? "")) as AIEvent;
-          } catch {
-            continue; // blank, [DONE] or malformed
-          }
-          yield event;
-          if (event.type === "message_complete" || event.type === "error") return;
-        }
-        if (done) return;
-      }
-    } finally {
-      await reader.cancel().catch(() => {});
-    }
-  })();
-}
-
-/**
- * Streams AI responses from Bold's chat API
+ * Streams AI responses from the backend using Bold JS SDK
  * Uses pull-based streaming for immediate event forwarding
  *
  * NOTE: this module is deliberately NOT a "use server" module. Errors thrown
@@ -251,14 +163,14 @@ export async function streamAIQuestion(
     ? `${question}\n\n(user picked: ${actionData.label})`
     : question;
 
-  const basePath = videoId ? `ai/videos/${videoId}/chat` : "ai/chat";
-  const stream = await openChat(
-    context,
-    conversationId ? `${basePath}/${conversationId}` : basePath,
-    { prompt, channel: portalClient.channel, client_name: portalClient.clientName }
-  );
+  const stream = (await context.client.ai.chat({
+    ...portalClient,
+    ...(videoId ? { videoId } : {}),
+    prompt,
+    ...(conversationId ? { conversationId } : {}),
+  })) as AsyncIterable<AIEvent>;
 
-  const responseStream = asyncIterableToStream(stream, context.client);
+  const responseStream = asyncIterableToStream(stream);
 
   return new Response(responseStream, {
     headers: {

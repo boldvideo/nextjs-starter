@@ -63,8 +63,8 @@ export function useAIAssistant({ onAskQuestion }: UseAIAssistantProps) {
         // Update the last assistant message if it was empty (placeholder)
         if (lastMessage?.role === "assistant" && lastMessage.content === "") {
           const updated = [...prev];
-          // A refusal is Bold's answer, not a failure: show it as written.
-          const refused = (error as { code?: string }).code === "video_not_answerable";
+          // A 403 is a refusal; retrying won't change it.
+          const refused = (error as { code?: string }).code === "upstream_403";
           updated[updated.length - 1] = {
             role: "assistant",
             content: refused ? error.message : `Error: ${error.message}. Please try again.`,
