@@ -76,10 +76,13 @@ export function useAIStream({
 
         if (!response.ok) {
           const error = await response.json().catch(() => null);
-          throw new Error(
-            error?.message ||
-              error?.content ||
-              `Chat request failed (${response.status} ${response.statusText})`
+          throw Object.assign(
+            new Error(
+              error?.message ||
+                error?.content ||
+                `Chat request failed (${response.status} ${response.statusText})`
+            ),
+            { code: error?.code }
           );
         }
 
@@ -151,11 +154,11 @@ export function useAIStream({
                   case "complete":
                     interaction?.complete(data.interactionId);
                     setMessages(prev => prev.map(message => message.interaction === interaction
-                      ? { ...message, interactionId: data.interactionId, messageId: data.messageId } : message));
+                      ? { ...message, interactionId: data.interactionId, messageId: data.messageId, pointers: data.pointers } : message));
                     // Final answer payload; `done` carries the conversation id.
                     break;
                   case "error":
-                    throw new Error(data.content || data.message);
+                    throw Object.assign(new Error(data.content || data.message), { code: data.code });
                   case "done":
                     // Capture conversation_id from backend response
                     if (data.conversation_id) {

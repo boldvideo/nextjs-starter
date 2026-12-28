@@ -1,4 +1,4 @@
-import { streamAIQuestion } from "../../../lib/ai-question";
+import { BoldChatError, streamAIQuestion } from "../../../lib/ai-question";
 
 export const runtime = "nodejs";
 export const maxDuration = 300; // 5 minutes for web search support
@@ -141,6 +141,11 @@ export async function POST(request: Request) {
 
     const status =
       upstreamStatus === undefined ? 500 : upstreamStatus >= 500 ? 502 : upstreamStatus;
+
+    // Bold explains why this video's collection is left out of chat; show its words.
+    if (error instanceof BoldChatError && error.code === "video_not_answerable") {
+      return errorResponse(error.message, status, error.code);
+    }
 
     return errorResponse(
       readableMessage(error, upstreamStatus),

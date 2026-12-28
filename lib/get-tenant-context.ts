@@ -17,6 +17,8 @@ export interface TenantContext {
   settings: Settings | null;
   tenantToken: string;
   mode: "standalone" | "hosted";
+  /** API base the SDK client uses; for the one call made without it (lib/ai-question.ts). */
+  baseURL: string;
   subdomain?: string;
 }
 
@@ -48,6 +50,7 @@ export async function getTenantContext({ includeSettings = true }: { includeSett
         settings,
         tenantToken: config.tenantToken,
         mode: "standalone",
+        baseURL,
       };
     } catch (error) {
       console.error("[Tenant Context] Failed to fetch settings:", error);
@@ -56,6 +59,7 @@ export async function getTenantContext({ includeSettings = true }: { includeSett
         settings: null,
         tenantToken: config.tenantToken,
         mode: "standalone",
+        baseURL,
       };
     }
   }
@@ -101,6 +105,7 @@ export async function getTenantContext({ includeSettings = true }: { includeSett
       settings,
       tenantToken,
       mode: "hosted",
+      baseURL,
       subdomain,
     };
   } catch (error) {
@@ -110,6 +115,7 @@ export async function getTenantContext({ includeSettings = true }: { includeSett
       settings: null,
       tenantToken,
       mode: "hosted",
+      baseURL,
       subdomain,
     };
   }

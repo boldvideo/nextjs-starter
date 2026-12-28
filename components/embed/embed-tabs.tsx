@@ -64,7 +64,8 @@ export function EmbedTabs({
         {/* Tab Content */}
         <div className="flex-1 overflow-auto">
           {activeTab === "chat" && (
-            <ChatTab video={video} settings={settings} compact />
+            // Video links leave the customer's iframe instead of loading the portal in it.
+            <ChatTab video={video} settings={settings} compact linkTarget="_blank" />
           )}
           {activeTab === "chapters" && chaptersWebVTT && (
             <ChaptersTab

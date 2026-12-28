@@ -1,5 +1,6 @@
 import type { VoiceCaptionSegment } from "@boldvideo/bold-js";
 import type { AnswerInteraction } from "@/lib/source-engagement";
+import type { AnswerPointer } from "@/lib/answer-pointers";
 
 export type SuggestedAction = {
   id: string;
@@ -23,4 +24,5 @@ export type Message = {
   suggested_actions_prompt?: string;
   selected_action?: string;
   tool_call?: ToolCall;
+  pointers?: AnswerPointer[];
 };
