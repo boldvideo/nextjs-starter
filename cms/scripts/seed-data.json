@@ -314,6 +314,69 @@
    "companyUrl": "https://jetpackworkflow.com",
    "x": "DaveCristello",
    "photo": "/Users/mf/code/BOLD/_RESEARCH/brand-dossier-asmartbear/assets/people/david-cristello.jpg"
+  },
+  {
+   "_id": "person-olly-meakings",
+   "slug": "olly-meakings",
+   "name": "Olly Meakings",
+   "company": "Senja",
+   "companyUrl": "https://senja.io",
+   "x": "helloitsolly",
+   "photo": "/Users/mf/code/BOLD/_RESEARCH/brand-dossier-asmartbear/assets/people/olly-meakings.jpg"
+  },
+  {
+   "_id": "person-esben-friis-jensen",
+   "slug": "esben-friis-jensen",
+   "name": "Esben Friis-Jensen",
+   "company": "ProductLed",
+   "companyUrl": "https://productled.com",
+   "x": "esbenfj",
+   "photo": "/Users/mf/code/BOLD/_RESEARCH/brand-dossier-asmartbear/assets/people/esben-friis-jensen.jpg"
+  },
+  {
+   "_id": "person-rand-fishkin",
+   "slug": "rand-fishkin",
+   "name": "Rand Fishkin",
+   "company": "SparkToro",
+   "companyUrl": "https://sparktoro.com",
+   "x": "randfish",
+   "photo": "/Users/mf/code/BOLD/_RESEARCH/brand-dossier-asmartbear/assets/people/rand-fishkin.jpg"
+  },
+  {
+   "_id": "person-casey-henry",
+   "slug": "casey-henry",
+   "name": "Casey Henry",
+   "company": "SparkToro",
+   "companyUrl": "https://sparktoro.com",
+   "x": "caseyhen",
+   "photo": "/Users/mf/code/BOLD/_RESEARCH/brand-dossier-asmartbear/assets/people/casey-henry.jpg"
+  },
+  {
+   "_id": "person-arielle-johncox",
+   "slug": "arielle-johncox",
+   "name": "Arielle Johncox",
+   "company": "Arielle Johncox",
+   "companyUrl": "https://ariellejohncox.com",
+   "x": "ariellejohncox",
+   "photo": "/Users/mf/code/BOLD/_RESEARCH/brand-dossier-asmartbear/assets/people/arielle-johncox.jpg"
+  },
+  {
+   "_id": "person-bhanu-teja-pachipulusu",
+   "slug": "bhanu-teja-pachipulusu",
+   "name": "Bhanu Teja Pachipulusu",
+   "company": "SiteGPT",
+   "companyUrl": "https://sitegpt.ai",
+   "x": "pbteja1998",
+   "photo": "/Users/mf/code/BOLD/_RESEARCH/brand-dossier-asmartbear/assets/people/bhanu-teja-pachipulusu.jpg"
+  },
+  {
+   "_id": "person-danny-postma",
+   "slug": "danny-postma",
+   "name": "Danny Postma",
+   "company": "HeadshotPro",
+   "companyUrl": "https://www.headshotpro.com",
+   "x": "dannypostma",
+   "photo": "/Users/mf/code/BOLD/_RESEARCH/brand-dossier-asmartbear/assets/people/danny-postma.jpg"
   }
  ],
  "episodes": [
@@ -652,6 +715,67 @@
    "logline": {
     "quote": "The question is how to earn the trust of American accountants from the other side of the planet.",
     "at": "0:27",
+    "source": "intro"
+   }
+  },
+  {
+   "_id": "episode-e18",
+   "number": 18,
+   "title": "$1M ARR, 3,000 Customers, and It Stopped Growing",
+   "boldSlug": "e18-w-esben-friis-jensen-1m-arr-3000-customers-and-it-stopped-growing",
+   "youtubeId": "iY--CAd5F8E",
+   "publishedAt": "2026-12-13",
+   "company": "Senja",
+   "hotSeat": [
+    "olly-meakings"
+   ],
+   "cohosts": [
+    "esben-friis-jensen"
+   ],
+   "logline": {
+    "quote": "His challenge is that signups have gone flat and none of the channels that bring in customers has become the one that really scales.",
+    "at": "1:25",
+    "source": "intro"
+   }
+  },
+  {
+   "_id": "episode-e19",
+   "number": 19,
+   "title": "We Challenged Rand Fishkin’s Growth Strategy & Found a Bigger Problem",
+   "boldSlug": "e19-w-arielle-johncox-we-challenged-rand-fishkins-growth-strategy-found-a-bigger-problem",
+   "youtubeId": "ld91JboXbEA",
+   "publishedAt": "2026-12-21",
+   "company": "SparkToro",
+   "hotSeat": [
+    "rand-fishkin",
+    "casey-henry"
+   ],
+   "cohosts": [
+    "arielle-johncox"
+   ],
+   "logline": {
+    "quote": "We’ve got to make a product that customers actually want month after month.",
+    "at": "0:51",
+    "source": "intro"
+   }
+  },
+  {
+   "_id": "episode-e20",
+   "number": 20,
+   "title": "Can an AI Solo Founder Really Build a $1M Business?",
+   "boldSlug": "e20-w-danny-postma-can-an-ai-solo-founder-really-build-a-1m-business",
+   "youtubeId": "JhAmd9TMrag",
+   "publishedAt": "2026-12-28",
+   "company": "SiteGPT",
+   "hotSeat": [
+    "bhanu-teja-pachipulusu"
+   ],
+   "cohosts": [
+    "danny-postma"
+   ],
+   "logline": {
+    "quote": "His challenge is that SiteGPT keeps growing, but he can’t say why.",
+    "at": "1:23",
     "source": "intro"
    }
   }
@@ -1181,6 +1305,144 @@
   "pitch": [
    "I founded two unicorns and invested in dozens of companies over 25 years. These are my best ideas: mechanisms that create outsized profit and growth, with your current budget and team.",
    "Blogs and podcasts are mostly generic platitudes or tactics you can’t replicate. This book isn’t like that. It’s written for adults. You’re not in the 5th grade."
+  ]
+ },
+ "e18": {
+  "crux": {
+   "situation": {
+    "text": "Olly grew Senja to $1M ARR and 3,000 paying customers. Signups have flattened, and each month he loses 5.5% of those customers.",
+    "at": "1:07"
+   },
+   "diagnosis": {
+    "text": "Creators run a campaign, collect enough testimonials and cancel. Even happy customers have little reason to pay again next month.",
+    "at": "3:02"
+   },
+   "options": {
+    "text": "Call the software companies already paying for Senja. Ask when a customer story helped close a deal and test putting that proof into the sales team’s hands.",
+    "at": "1:00:33"
+   },
+   "landed": {
+    "text": "Olly wants to keep serving creators while he tests a second use for Senja. He’ll give the sales idea months of customer conversations instead of a week of coding.",
+    "at": "1:24:35"
+   }
+  },
+  "moments": [
+   {
+    "quote": "And one of the reasons for churn is it’s worked and I’m happy.",
+    "speaker": "olly-meakings",
+    "at": "3:19",
+    "slug": "and-one-of-the-reasons-for-churn-is-it-s-worked"
+   },
+   {
+    "quote": "You don’t have to expand your customer count. You can also expand your pricing, right?",
+    "speaker": "esben-friis-jensen",
+    "at": "58:36",
+    "slug": "you-don-t-have-to-expand-your-customer-count-you"
+   },
+   {
+    "quote": "You’re going to go to those SaaS people that have logos on your homepage, and you’re going to realize those are your ICP for this new product.",
+    "speaker": "jason-cohen",
+    "at": "1:00:45",
+    "slug": "you-re-going-to-go-to-those-saas-people-that-hav"
+   },
+   {
+    "quote": "And you couldn’t have gotten here had you not built the first phase of the company, because then you wouldn’t have known any of this stuff.",
+    "speaker": "jason-cohen",
+    "at": "1:27:40",
+    "slug": "and-you-couldn-t-have-gotten-here-had-you-not-bu"
+   }
+  ]
+ },
+ "e19": {
+  "crux": {
+   "situation": {
+    "text": "SparkToro’s three-person team brings in millions, but growth has stalled. Rand wants to make bigger bets. Casey worries about risking a profitable business.",
+    "at": "1:19"
+   },
+   "diagnosis": {
+    "text": "The median monthly subscriber stays 29 days. Many buyers need one audience report, so they subscribe, run it and cancel.",
+    "at": "35:14"
+   },
+   "options": {
+    "text": "Give agencies a page with examples from other agencies. Send fresh research when a client’s audience changes, so the next report earns another month.",
+    "at": "1:06:43"
+   },
+   "landed": {
+    "text": "Agencies stood out among customers who stayed three years. Jason pushed Rand and Casey to agree on that buyer before spending more on ads.",
+    "at": "1:24:21"
+   }
+  },
+  "moments": [
+   {
+    "quote": "I wonder if you’re holding each other back because you haven’t decided on that split.",
+    "speaker": "arielle-johncox",
+    "at": "12:13",
+    "slug": "i-wonder-if-you-re-holding-each-other-back-becau"
+   },
+   {
+    "quote": "If you try to sell to everyone on the homepage, it’s not going to convert very well for anyone.",
+    "speaker": "jason-cohen",
+    "at": "25:00",
+    "slug": "if-you-try-to-sell-to-everyone-on-the-homepage-i"
+   },
+   {
+    "quote": "It’s not a high churn business. It’s a one-time revenue business.",
+    "speaker": "jason-cohen",
+    "at": "41:22",
+    "slug": "it-s-not-a-high-churn-business-it-s-a-one-time-r"
+   },
+   {
+    "quote": "And then the question becomes like, when do you need SparkToro again? And the answer is you need it again if you’re an agency and you’re constantly working with different companies or a consultant.",
+    "speaker": "rand-fishkin",
+    "at": "32:50",
+    "slug": "and-then-the-question-becomes-like-when-do-you-n"
+   }
+  ]
+ },
+ "e20": {
+  "crux": {
+   "situation": {
+    "text": "Bhanu and his brother have 270 customers for SiteGPT, a chatbot trained on a company’s website. Bhanu wants $1M ARR but can’t explain why customers find him.",
+    "at": "0:52"
+   },
+   "diagnosis": {
+    "text": "A support team wants fewer repeat questions. A marketer wants more sales. When the homepage promises both, a new customer struggles to see where to start.",
+    "at": "27:20"
+   },
+   "options": {
+    "text": "Ask what happened the day the buyer started looking. If they say they searched, find out where and what they typed. Use their words on the homepage.",
+    "at": "1:12:25"
+   },
+   "landed": {
+    "text": "Jason suggests five customer interviews. Bhanu already takes calls, so the first change is to go in with questions of his own before answering theirs.",
+    "at": "1:25:32"
+   }
+  },
+  "moments": [
+   {
+    "quote": "So by you supporting all these different use cases, you’re basically confusing everyone.",
+    "speaker": "danny-postma",
+    "at": "0:28",
+    "slug": "so-by-you-supporting-all-these-different-use-cas"
+   },
+   {
+    "quote": "So the keywords for a search may not be precisely from the inciting event. Fair enough. But the ad you showed them could be.",
+    "speaker": "jason-cohen",
+    "at": "1:08:23",
+    "slug": "so-the-keywords-for-a-search-may-not-be-precisel"
+   },
+   {
+    "quote": "Just start a call with, hey, what problem are we solving for you? What problem are you trying to solve?",
+    "speaker": "danny-postma",
+    "at": "1:13:32",
+    "slug": "just-start-a-call-with-hey-what-problem-are-we-s"
+   },
+   {
+    "quote": "Sometimes when we don’t know where to start or make progress on something, we just don’t do anything.",
+    "speaker": "jason-cohen",
+    "at": "1:25:34",
+    "slug": "sometimes-when-we-don-t-know-where-to-start-or-m"
+   }
   ]
  }
 }

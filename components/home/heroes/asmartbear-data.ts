@@ -14,6 +14,30 @@ export interface Episode {
 
 export const episodes: Episode[] = [
   {
+    number: "E20",
+    founder: "Bhanu Teja Pachipulusu",
+    company: "SiteGPT",
+    cohost: "Danny Postma",
+    crux: "His challenge is that SiteGPT keeps growing, but he can’t say why.",
+    videoId: "e20-w-danny-postma-can-an-ai-solo-founder-really-build-a-1m-business",
+  },
+  {
+    number: "E19",
+    founder: "Rand Fishkin & Casey Henry",
+    company: "SparkToro",
+    cohost: "Arielle Johncox",
+    crux: "We’ve got to make a product that customers actually want month after month.",
+    videoId: "e19-w-arielle-johncox-we-challenged-rand-fishkins-growth-strategy-found-a-bigger-problem",
+  },
+  {
+    number: "E18",
+    founder: "Olly Meakings",
+    company: "Senja",
+    cohost: "Esben Friis-Jensen",
+    crux: "His challenge is that signups have gone flat and none of the channels that bring in customers has become the one that really scales.",
+    videoId: "e18-w-esben-friis-jensen-1m-arr-3000-customers-and-it-stopped-growing",
+  },
+  {
     number: "E17",
     founder: "James Rose",
     company: "Content Snare",

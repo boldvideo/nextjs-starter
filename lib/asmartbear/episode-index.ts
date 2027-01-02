@@ -261,6 +261,53 @@ export const EPISODE_INDEX: Record<string, EpisodeRef> = {
       "https://cdn.sanity.io/images/je17v8aj/production/780433ab5338dcde14f6a6b32fb1fccc2a3a1f9f-400x400.jpg",
       "https://cdn.sanity.io/images/je17v8aj/production/4b7a3ef11e39b2c1c98290bf917d13c60d9234e3-400x400.jpg"
     ]
+  },
+  "E18": {
+    "slug": "e18-w-esben-friis-jensen-1m-arr-3000-customers-and-it-stopped-growing",
+    "youtubeId": "iY--CAd5F8E",
+    "company": "Senja",
+    "founders": [
+      "Olly Meakings"
+    ],
+    "cohosts": [
+      "Esben Friis-Jensen"
+    ],
+    "faces": [
+      "https://cdn.sanity.io/images/je17v8aj/production/aa0705aab239ac9f17dd2dd96935664f2be499ab-400x400.jpg",
+      "https://cdn.sanity.io/images/je17v8aj/production/1ada4e730ec52ef22cf87d301dc83654ece88f15-300x300.jpg"
+    ]
+  },
+  "E19": {
+    "slug": "e19-w-arielle-johncox-we-challenged-rand-fishkins-growth-strategy-found-a-bigger-problem",
+    "youtubeId": "ld91JboXbEA",
+    "company": "SparkToro",
+    "founders": [
+      "Rand Fishkin",
+      "Casey Henry"
+    ],
+    "cohosts": [
+      "Arielle Johncox"
+    ],
+    "faces": [
+      "https://cdn.sanity.io/images/je17v8aj/production/4c2a7d8b52d02af7c6f32dbce4ae47a2473cc6a4-400x400.jpg",
+      "https://cdn.sanity.io/images/je17v8aj/production/e81207fb5624d27e66d33aa461d1b62445983400-400x400.jpg",
+      "https://cdn.sanity.io/images/je17v8aj/production/2dfd6233ffb636cd1286c9e74069f7b5ff2b1684-400x400.jpg"
+    ]
+  },
+  "E20": {
+    "slug": "e20-w-danny-postma-can-an-ai-solo-founder-really-build-a-1m-business",
+    "youtubeId": "JhAmd9TMrag",
+    "company": "SiteGPT",
+    "founders": [
+      "Bhanu Teja Pachipulusu"
+    ],
+    "cohosts": [
+      "Danny Postma"
+    ],
+    "faces": [
+      "https://cdn.sanity.io/images/je17v8aj/production/82e6ff923ed1d7214a7464d1f7bc2146dafaff17-400x400.jpg",
+      "https://cdn.sanity.io/images/je17v8aj/production/4ea717c0d934a34a8a513cfcb25411e28ff1bc12-400x400.jpg"
+    ]
   }
 };
 
